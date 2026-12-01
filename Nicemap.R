@@ -3,7 +3,7 @@ library(leaflet)
 # Define a colour scale for species richness (S)
 # Colours range from light yellow (few species) to dark blue (many species)
 pal <- colorNumeric(
-  palette = c("lightyellow", "darkblue"),
+  palette = c("lightblue", "darkblue"),
   domain = birds$S
 )
 
@@ -25,7 +25,7 @@ leaflet(birds) |>
     fillOpacity = 0.9,        # Transparency of circle filling
     
     # Circle outline
-    color = "grey20",
+    color = "black",
     weight = 1,
     
     # Display patch information when clicking/hovering over a circle
@@ -39,3 +39,4 @@ leaflet(birds) |>
     values = ~S,            # Values used to define the colour gradient
     title = "Species richness"
   )
+
