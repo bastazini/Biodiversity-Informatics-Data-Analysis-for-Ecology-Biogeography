@@ -18,9 +18,11 @@ execute:
   echo: true
   warning: false
   message: false
+  
 ---
 
 ```{r}
+solutions <- TRUE      # FALSE = student version, TRUE = my version
 #| include: false
 options(scipen = 999)   # avoid scientific notation in axis labels
 set.seed(2026)          # random steps (SLOSS, null models) give the same result every time
@@ -155,6 +157,7 @@ Before testing hypotheses, describe your data: what the patches look like, what 
 **Why:** Before any model, you need to know the range and shape of each variable. Strongly skewed variables (a few very large values) are usually analysed on a log scale.
 
 ```{r}
+#| include: !expr solutions ###hidding solutions
 #| label: fig-a1
 #| fig-cap: "Distribution of patch area, isolation, richness, abundance and habitat diversity."
 #| fig-width: 10
