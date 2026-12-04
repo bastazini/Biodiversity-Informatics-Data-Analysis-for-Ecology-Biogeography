@@ -24,6 +24,13 @@ rm(list = ls()) # clear the workspace
 graphics.off() # clear the graphics
 options(scipen = 999) # avoid  axis labels with scientific notation
 
+##Tips for saving plots: use the Export button in the Plots tab, or use the following code:
+#ggsave("figure.png", plot = p, width = 18, height = 12, units = "cm",dpi = 300)
+#updating a plot ( for instance increasing the font size) can be done by adding a new line of code 
+#p <- p + theme( text = element_text(size = 16))
+
+
+
 ## ---- 1. LOADING DATA -----------------------------------------------------------
 birds <- read.csv("dataset Influence of habitat structure and spatial configuration on bird abundance in wet grassland patches.csv")
 

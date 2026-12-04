@@ -18,6 +18,9 @@ leaflet(birds) |>
     lng = ~Lon, lat = ~Lat,  # Geographic coordinates of each patch
     
     # Circle size is proportional to patch area
+    # 4 sets the minimum circle radius (pixels), while 12 controls
+    # the additional radius according to patch area (maximum radius = 16 pixels).
+    # The square-root transformation reduces the visual dominance of large patches.ß
     radius = ~4 + 12 * sqrt(Area / max(Area)),
     
     # Circle colour represents species richness
@@ -35,8 +38,8 @@ leaflet(birds) |>
   # Add a colour legend showing species richness
   addLegend(
     "bottomright",           # Position of the legend on the map
-    pal = pal,              # Use the same colour scale as the circles
-    values = ~S,            # Values used to define the colour gradient
+    pal = pal,              # Use the same color scale as the circles
+    values = ~S,            # Values used to define the color gradient
     title = "Species richness"
   )
 

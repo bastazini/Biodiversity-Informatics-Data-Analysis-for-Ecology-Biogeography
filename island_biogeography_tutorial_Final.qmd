@@ -23,18 +23,17 @@ execute:
 ```{r}
 #| include: false
 options(scipen = 999)   # avoid scientific notation in axis labels
-set.seed(2026)          # random steps (SLOSS, null models) give the same result every time
-
+set.seed(2026)          # defining seed for random steps
 ## =============================================================================
-## TEACHER SWITCHES  (this chunk is not shown in the HTML)
+##  SWITCHES
 ##
 ##   TRUE  = students SEE the code, the results and the figures of that task
 ##   FALSE = the task is HIDDEN: students only see the question, the "why" and an
 ##           empty "YOUR TURN" box. The code still runs in the background, so
 ##           later tasks keep working.
 ##
-## "data" is the data loading and preparation block; t1 ... t21 are the tasks
-## (t19, t20 and t21 are the bonus tasks).
+## "data" is the data loading and preparation block; t1 ... t18 are the tasks
+## (t16, t17 and t18 are the bonus tasks).
 ## To hide everything and then switch on only some tasks, uncomment the next line
 ## after the vector:   show[] <- FALSE
 ## =============================================================================
@@ -42,59 +41,54 @@ show <- c(data = TRUE,
           t1  = TRUE, t2  = TRUE, t3  = TRUE, t4  = TRUE, t5  = TRUE,
           t6  = TRUE, t7  = TRUE, t8  = TRUE, t9  = TRUE, t10 = TRUE,
           t11 = TRUE, t12 = TRUE, t13 = TRUE, t14 = TRUE, t15 = TRUE,
-          t16 = TRUE, t17 = TRUE, t18 = TRUE, t19 = TRUE, t20 = TRUE,
-          t21 = TRUE)
+          t16 = TRUE, t17 = TRUE, t18 = TRUE)
 # show[] <- FALSE
 ```
 
 # Checklist: what you have to do
 
-You will write your report in Word. Use this checklist to make sure you cover everything. Tick each item (`[ ]` → `[x]`) as you finish it. Each task below has an ecological question, the reason for asking it, and (depending on your instructor) the code. Do the task, understand the result, and answer the question in your report.
+Use this checklist to make sure you cover everything in your report. Tick each item (`[ ]` → `[x]`) as you finish it. Each task below has an ecological question and the reason for asking it. Run each task, then interpret and discuss the results in your report.
 
 ## Part 1. Descriptive analysis
 
 *Describe the patches*
 
-- [ ] **Task 1.** Create histograms of patch area (raw and log10), proximity index, species richness, total abundance and habitat diversity.
-- [ ] **Task 2.** Map the patches by longitude and latitude, with symbol size proportional to patch area and colour showing species richness.
-- [ ] **Task 3.** Draw boxplots of species richness by site and by sampling year.
-- [ ] **Task 4.** Draw a stacked barplot of the proportion of each habitat cover class in every patch, ordered from the smallest to the largest patch.
+- [ ] **Task 1.** Based on the classes from last week, create histograms of patch area (raw and log10), proximity index, species richness, total abundance and habitat diversity.
+- [ ] **Task 2.** Map the patches by longitude and latitude, with symbol size proportional to patch area and color showing species richness.
+- [ ] **Task 3.** Based on the classes from last week, create boxplots of species richness by site and by sampling year.
+- [ ] **Task 4.** Create a stacked barplot of the proportion of each habitat cover class in every patch, ordered from the smallest to the largest patch.
 
 *Describe the bird community*
 
 - [ ] **Task 5.** Plot the number of patches occupied by each species (histogram), and the mean abundance where present against the number of patches occupied.
-- [ ] **Task 6.** Calculate Shannon diversity, Simpson diversity and Pielou's evenness for each patch and plot their histograms.
+- [ ] **Task 6.** Based on the Biodiversity Analysis class, calculate one of the diversity indices (Shannon diversity, Simpson diversity or Pielou's evenness) for each patch and plot its histogram.
 - [ ] **Task 7.** Plot species richness against total abundance and add a smooth line.
-- [ ] **Task 8.** Draw a heatmap of the abundance matrix with patches ordered by area and species ordered by total abundance.
-- [ ] **Task 9.** Calculate the Jaccard dissimilarity between patches and draw a cluster dendrogram of the patches.
-- [ ] **Task 10.** Calculate the mean and range of the Jaccard dissimilarity between patches and run a cluster analysis, cutting the dendrogram into groups and comparing them with the sites.
 
 ## Part 2. Hypothesis testing
 
-- [ ] **Task 11.** Fit a log–log regression of species richness on patch area, report the slope (z) with its confidence interval, and plot the relationship.
-- [ ] **Task 12.** Regress species richness on the proximity index (log–log) and plot the relationship.
-- [ ] **Task 13.** Fit a GLM of richness on area and proximity, test the area × proximity interaction, and plot predicted richness against area for well-connected and for isolated patches.
-- [ ] **Task 14.** Test the passive sampling hypothesis with three models (abundance ~ area, richness ~ abundance, richness ~ area + abundance) and plot the first two relationships.
-- [ ] **Task 15.** Test the habitat diversity hypothesis: regress habitat diversity on area, fit richness ~ area + habitat diversity, and plot both relationships.
-- [ ] **Task 16.** Fit one GLM of richness with standardised island, habitat and landscape predictors, and plot the standardised effects with their confidence intervals.
-- [ ] **Task 17.** Measure nestedness with NODF, plot the sorted presence/absence matrix, and test NODF against a null model.
-- [ ] **Task 18.** Test the distance decay of community similarity (Spearman correlation and Mantel test) and draw a PCoA of the bird communities.
+- [ ] **Task 8.** Fit a log–log regression of species richness on patch area, report the slope (z) with its confidence interval, and plot the relationship.
+- [ ] **Task 9.** Regress species richness on the proximity index (log–log) and plot the relationship.
+- [ ] **Task 10.** Fit a GLM of richness on area and proximity, test the area × proximity interaction, and plot predicted richness against area for well-connected and for isolated patches.
+- [ ] **Task 11.** Test the passive sampling hypothesis with three models (abundance ~ area, richness ~ abundance, richness ~ area + abundance) and plot the first two relationships.
+- [ ] **Task 12.** Test the habitat diversity hypothesis: regress habitat diversity on area, fit richness ~ area + habitat diversity, and plot both relationships.
+- [ ] **Task 13.** Fit one GLM of richness with standardized island, habitat and landscape predictors, and plot the standardized effects with their confidence intervals.
+- [ ] **Task 14.** Measure nestedness with NODF, plot the sorted presence/absence matrix, and test NODF against a null model.
+- [ ] **Task 15.** Test the distance decay of community similarity (Spearman correlation and Mantel test) and draw a PCoA of the bird communities.
 
 ## Bonus questions
 
-- [ ] **Task 19.** Fit linear, power and asymptotic species–area models, compare them with AICc and plot the three fitted curves.
-- [ ] **Task 20.** Run a SLOSS analysis: add patches from the smallest to the largest, from the largest to the smallest and in 100 random orders, counting the species accumulated, and plot the three curves.
-- [ ] **Task 21.** Fit a logistic regression of presence on area for each species, calculate the area at which each species has a 50% probability of presence (A50), and plot the area-demanding species.
+- [ ] **Task 16.** Fit linear, power and asymptotic species–area models, compare them with AICc and plot the three fitted curves.
+- [ ] **Task 17.** Run a SLOSS analysis: add patches from the smallest to the largest, from the largest to the smallest and in 100 random orders, counting the species accumulated, and plot the three curves.
+- [ ] **Task 18.** Fit a logistic regression of presence on area for each species, calculate the area at which each species has a 50% probability of presence (A50), and plot the area-demanding species.
 
 ## What your report must contain
 
-- [ ] **Introduction:** the theory behind the questions and your predictions.
-- [ ] **Methods:** the data, the variables, and for each task the model or test you used and why.
-- [ ] **Results:** a descriptive part (the figures of Part 1 that you consider most informative, with captions) and an inferential part (for each task, a figure or table with a numbered caption and the key statistics: estimate, confidence interval or standard error, test statistic, p-value).
-- [ ] **Interpretation:** for each task, say in your own words whether the prediction was supported.
-- [ ] **Discussion:** link your results to island biogeography theory, mention limitations, and give a conservation implication.
-- [ ] **References:** cite the literature you used **and the R packages** you used.
-- [ ] **Table of packages and functions:** list every package and function you used and why (template below).
+- [ ] **Introduction:** Write a few paragraphs with the theory behind the questions and your predictions, based on the species–area relationship and island biogeography theory.
+- [ ] **Methods:** Describe the data, the variables, and for each task the model or test you used and why.
+- [ ] **Results:** A descriptive part (the figures of Part 1, with captions) and an inferential part (for each task, a figure or table with a numbered caption and the key statistics: estimate, confidence interval or standard error, test statistic, p-value).
+- [ ] **Discussion:** Link your results to island biogeography theory, say in your own words whether the prediction was supported, mention limitations, and give a conservation implication.
+- [ ] **References:** Cite the literature you used **and the R packages** you used.
+- [ ] **Table of packages and functions:** List every package and function you used and why (template below).
 
 ## Table of packages and functions (template)
 
@@ -117,17 +111,16 @@ Each **row is a patch**. The columns are the patch and landscape variables, foll
 | Variable | Description | Unit | Role |
 |:---------|:------------|:-----|:-----|
 | `Area` | Focal patch area | m² | Island size |
-| `Proximity` | Inverse of the sum of (neighbour area / squared distance) in the buffer. **Higher = more isolated** | index | Isolation |
-| `Distance` | Edge-to-edge distance to the nearest neighbouring patch | m | Isolation (simple measure) |
+| `Proximity` | Inverse of the sum of (neighbor area / squared distance) in the buffer. **Higher = more isolated** | index | Isolation |
+| `Distance` | Edge-to-edge distance to the nearest neighboring patch | m | Isolation (simple measure) |
 | `Shape` | Shape index (higher = more elongated or complex) | index | Patch geometry |
 | `Bare`, `Water`, `Tree`, `Bog`, `Short`, `Tall` | Cover of bare soil, open water, trees and large shrubs, bog, short graminoids and tall graminoids inside the patch | m² | Habitat structure |
 | `Wet`, `Dry`, `Natural.forest`, `Agriculture`, `Silviculture` | Area of each land-cover type in the buffer around the patch (silviculture = afforestation) | m² | Landscape |
 | Species columns | Number of individuals of each species in the patch | count | Community |
 
-
 # Loading and preparing the data
 
-Load the data, keep only the real patches, and create the objects you will use in all tasks: the abundance matrix (`species`), the presence/absence matrix (`pa`), the habitat cover (`cover`), and richness, abundance and habitat diversity per patch.
+Load the data and create the objects you will use in all tasks: the abundance matrix (`species`), the presence/absence matrix (`pa`), the habitat cover (`cover`), and richness, abundance and habitat diversity per patch.
 
 ```{r}
 #| eval: false
@@ -141,8 +134,8 @@ Load the data, keep only the real patches, and create the objects you will use i
 # install.packages("vegan")      # once, if needed
 library(vegan)
 
-birds <- read.csv("dataset Influence of habitat structure and spatial configuration on bird abundance in wet grassland patches.csv",
-                  encoding = "latin1")
+birds <- read.csv("dataset Influence of habitat structure and spatial configuration on bird abundance in wet grassland patches.csv")
+
 birds <- birds[!is.na(birds$Area), ]                         # drop the empty last row
 names(birds)                                                 # check the column names
 
@@ -160,11 +153,11 @@ summary(birds[, c("Area", "Proximity", "Distance", "Shape", "S", "N", "HabDiv")]
 
 # Part 1A. Describe the patches
 
-## Task 1. Create histograms of patch area (raw and log10), proximity index, species richness, total abundance and habitat diversity
+## Task 1. Based on the classes from last week, create histograms of patch area (raw and log10), proximity index, species richness, total abundance and habitat diversity
 
 **Ecological question:** What does the sampling design look like?
 
-**Why:** Before any model, you need to know the range and shape of each variable. Strongly skewed variables (a few very large values) are usually analysed on a log scale.
+**Why:** Before running any model, you need to know the range and shape of each variable. Strongly skewed variables (a few very large values) are usually analyzed on a log scale.
 
 ```{r}
 #| eval: false
@@ -187,12 +180,11 @@ hist(birds$N, breaks = 15, col = "orange3", border = "white", main = "Total abun
 hist(birds$HabDiv, breaks = 10, col = "seagreen4", border = "white", main = "Habitat diversity", xlab = "Shannon index of cover")
 ```
 
-
-## Task 2. Map the patches by longitude and latitude, with symbol size proportional to patch area and colour showing species richness
+## Task 2. Map the patches by longitude and latitude, with symbol size proportional to patch area and color showing species richness
 
 **Ecological question:** How are the patches arranged in space, and where are the rich patches?
 
-**Why:** The spatial arrangement determines isolation, and patches that are close together may be similar for reasons unrelated to area or isolation (spatial non-independence).
+**Why:** The spatial arrangement determines isolation, and patches that are close together may be similar for reasons unrelated to area or isolation.
 
 ```{r}
 #| eval: false
@@ -202,18 +194,17 @@ hist(birds$HabDiv, breaks = 10, col = "seagreen4", border = "white", main = "Hab
 
 ```{r}
 #| label: fig-t2
-#| fig-cap: "Patches in space: size = area, colour = richness (dark = more species)."
+#| fig-cap: "Patches in space: size = area, color = richness (dark = more species)."
 #| include: !expr show[["t2"]]
 rich_col <- colorRampPalette(c("lightyellow", "darkblue"))(100)[cut(birds$S, 100, labels = FALSE)]
 par(mfrow = c(1, 1), mar = c(4.5, 4.5, 3, 1))
 plot(birds$Lon, birds$Lat, pch = 21, bg = rich_col, col = "grey20",
      cex = 1 + 3 * sqrt(birds$Area / max(birds$Area)),
      asp = 1 / cos(mean(birds$Lat) * pi / 180), xlab = "Longitude", ylab = "Latitude",
-     main = "Patches: size = area, colour = richness (dark = more species)")
+     main = "Patches: size = area, color = richness (dark = more species)")
 ```
 
-
-## Task 3. Draw boxplots of species richness by site and by sampling year
+## Task 3. Based on the classes from last week, create boxplots of species richness by site and by sampling year
 
 **Ecological question:** How much do patches differ among sites and sampling years?
 
@@ -236,12 +227,11 @@ boxplot(S ~ factor(Site), data = birds, col = "orange3", xlab = "Site", ylab = "
 boxplot(S ~ factor(Year), data = birds, col = "orange3", xlab = "Year", ylab = "Species richness", main = "Richness by year")
 ```
 
-
-## Task 4. Draw a stacked barplot of the proportion of each habitat cover class in every patch, ordered from the smallest to the largest patch
+## Task 4. Create a stacked barplot of the proportion of each habitat cover class in every patch, ordered from the smallest to the largest patch
 
 **Ecological question:** Does the mix of habitat types change from small to large patches?
 
-**Why:** The habitat diversity hypothesis (Task 15) says large patches may be richer because they contain more habitat types. This figure shows the proportion of each cover class in every patch, ordered by area.
+**Why:** The habitat diversity hypothesis (Task 12) says large patches may be richer because they contain more habitat types. This figure shows the proportion of each cover class in every patch, ordered by area.
 
 ```{r}
 #| eval: false
@@ -260,7 +250,6 @@ barplot(t(prop)[, order(birds$Area)], col = hcl.colors(6, "Set 2"), border = NA,
         main = "Habitat composition")
 legend("right", inset = c(-0.17, 0), legend = colnames(prop), fill = hcl.colors(6, "Set 2"), cex = 0.8, bty = "n")
 ```
-
 
 # Part 1B. Describe the bird community
 
@@ -292,12 +281,11 @@ plot(occ, colSums(species) / occ, log = "xy", pch = 19, col = "seagreen4",
 abline(lm(log10(colSums(species) / occ) ~ log10(occ)), lwd = 2)
 ```
 
-
-## Task 6. Calculate Shannon diversity, Simpson diversity and Pielou's evenness for each patch and plot their histograms
+## Task 6. Based on the Biodiversity Analysis class, calculate one of the diversity indices (Shannon diversity, Simpson diversity or Pielou's evenness) for each patch and plot its histogram
 
 **Ecological question:** How do richness, diversity and evenness vary among patches?
 
-**Why:** Richness counts species but ignores how abundant each one is. Shannon and Simpson diversity combine richness and abundance, and Pielou's evenness (J, from 0 to 1) shows how equally individuals are distributed among species. Pielou's evenness is Shannon diversity divided by log(richness).
+**Why:** Richness counts species but ignores how abundant each one is. Shannon and Simpson diversity combine richness and abundance, and evenness shows how equally individuals are distributed among species.
 
 ```{r}
 #| eval: false
@@ -321,12 +309,11 @@ hist(birds$Simpson,  breaks = 10, col = "orange3", border = "white", main = "Sim
 hist(birds$Evenness, breaks = 10, col = "orange3", border = "white", main = "Evenness", xlab = "Pielou's J")
 ```
 
-
 ## Task 7. Plot species richness against total abundance and add a smooth line
 
 **Ecological question:** How strongly are the number of species and the number of birds linked?
 
-**Why:** Patches with more individuals tend to contain more species simply because more individuals sample more species. This relationship is the basis of the passive sampling hypothesis (Task 14).
+**Why:** Patches with more individuals tend to contain more species simply because more individuals sample more species. This relationship is the basis of the passive sampling hypothesis (Task 11).
 
 ```{r}
 #| eval: false
@@ -344,101 +331,11 @@ plot(birds$N, birds$S, log = "x", pch = 19, col = "purple4", xlab = "Total abund
 lines(lowess(log10(birds$N), birds$S) |> (\(l) list(x = 10^l$x, y = l$y))(), lwd = 2)
 ```
 
-
-## Task 8. Draw a heatmap of the abundance matrix with patches ordered by area and species ordered by total abundance
-
-**Ecological question:** What does the whole dataset look like at a glance?
-
-**Why:** A heatmap shows every patch and species at once: patches are ordered by area (largest at the top) and species by total abundance, so you can see how occupancy and abundance relate to patch size and species commonness. Use log10(abundance + 1) for the colours, only for the picture.
-
-```{r}
-#| eval: false
-#| include: !expr isFALSE(show[["t8"]])
-# YOUR TURN: write your code for Task 8 here
-```
-
-```{r}
-#| label: fig-t8
-#| fig-cap: "Abundance matrix, log10(N + 1): patches ordered by area, species ordered by total abundance."
-#| fig-width: 8
-#| fig-height: 6
-#| include: !expr show[["t8"]]
-ordP <- order(birds$Area, decreasing = TRUE)
-ordS <- order(colSums(species), decreasing = TRUE)
-heat <- log10(as.matrix(species)[rev(ordP), ordS] + 1)       # log10(abundance + 1) only for the picture
-par(mfrow = c(1, 1), mar = c(4.5, 4.5, 3, 1))
-image(1:ncol(heat), 1:nrow(heat), t(heat), col = colorRampPalette(c("white", "steelblue", "darkblue"))(50),
-      xlab = "Species (most to least abundant)", ylab = "Patches (small to large)",
-      main = "Abundance matrix (log10(N + 1))")
-```
-
-
-## Task 9. Calculate the Jaccard dissimilarity between patches and draw a cluster dendrogram of the patches
-
-**Ecological question:** Which patches have similar species lists? Do they group by site?
-
-**Why:** Clustering shows how similar the patches are in species composition (Jaccard dissimilarity, based on shared species). If patches of the same site cluster together, location influences the community. Use average linkage.
-
-```{r}
-#| eval: false
-#| include: !expr isFALSE(show[["t9"]])
-# YOUR TURN: write your code for Task 9 here
-```
-
-```{r}
-#| label: fig-t9
-#| fig-cap: "Cluster of patches based on Jaccard dissimilarity (average linkage)."
-#| fig-width: 10
-#| fig-height: 5
-#| include: !expr show[["t9"]]
-jac <- vegdist(pa * 1, method = "jaccard", binary = TRUE)    # Jaccard dissimilarity between patches
-clus <- hclust(jac, method = "average")
-par(mar = c(2, 4.5, 3, 1))
-plot(clus, labels = birds$Patch, cex = 0.6, hang = -1, main = "Cluster of patches (Jaccard, average linkage)", xlab = "", sub = "")
-```
-
-
-## Task 10. Calculate the mean and range of the Jaccard dissimilarity between patches and run a cluster analysis, cutting the dendrogram into groups and comparing them with the sites
-
-**Ecological question:** How different are patches from each other, and do they form groups of similar species composition that match the sites?
-
-**Why:** Beta diversity measures turnover in species composition among patches. A Jaccard dissimilarity of 0 means two patches have identical species lists, and 1 means they share no species. A **cluster analysis** groups patches with similar species lists: you cut the dendrogram into a number of groups (choose it by looking at the dendrogram) and check whether the groups correspond to the sites, which would mean that location structures the community. (Use the objects `jac` and `clus` from Task 9.)
-
-```{r}
-#| eval: false
-#| include: !expr isFALSE(show[["t10"]])
-# YOUR TURN: write your code for Task 10 here
-```
-
-```{r}
-#| label: t10
-#| include: !expr show[["t10"]]
-cat("\nMean Jaccard dissimilarity between patches:", round(mean(jac), 2),
-    "| range:", round(min(jac), 2), "-", round(max(jac), 2), "\n")
-
-k <- 4                                                       # number of groups (choose it from the dendrogram)
-groups <- cutree(clus, k = k)                                # group of each patch
-table(Group = groups, Site = birds$Site)                     # do groups match sites?
-```
-
-```{r}
-#| label: fig-t10
-#| fig-cap: "Cluster analysis of the patches (Jaccard dissimilarity, average linkage). Rectangles mark the groups."
-#| fig-width: 10
-#| fig-height: 5
-#| include: !expr show[["t10"]]
-par(mfrow = c(1, 1), mar = c(2, 4.5, 3, 1))
-plot(clus, labels = birds$Patch, cex = 0.6, hang = -1, xlab = "", sub = "",
-     main = "Cluster analysis of patches")
-rect.hclust(clus, k = k, border = 2:(k + 1))
-```
-
-
 # Part 2. Hypothesis testing
 
-Now test hypotheses. Each task states an ecological question and the reason for asking it. Apply logarithms inside the model formulas, never to the columns of the data frame.
+Now test hypotheses. Each task states an ecological question and the reason for asking it.
 
-## Task 11. Fit a log–log regression of species richness on patch area, report the slope (z) with its confidence interval, and plot the relationship
+## Task 8. Fit a log–log regression of species richness on patch area, report the slope (z) with its confidence interval, and plot the relationship
 
 **Ecological question:** Do larger patches hold more species?
 
@@ -448,76 +345,74 @@ Now test hypotheses. Each task states an ecological question and the reason for 
 
 ```{r}
 #| eval: false
-#| include: !expr isFALSE(show[["t11"]])
-# YOUR TURN: write your code for Task 11 here
+#| include: !expr isFALSE(show[["t8"]])
+# YOUR TURN: write your code for Task 8 here
 ```
 
 ```{r}
 #| label: sar
-#| include: !expr show[["t11"]]
+#| include: !expr show[["t8"]]
 sar <- lm(log10(S) ~ log10(Area), data = birds)
 summary(sar)                                      # slope = z
 confint(sar)
 ```
 
 ```{r}
-#| label: fig-t11
+#| label: fig-t8
 #| fig-cap: "Species–area relationship on log–log axes."
-#| include: !expr show[["t11"]]
+#| include: !expr show[["t8"]]
 plot(birds$Area, birds$S, log = "xy", pch = 19, col = "steelblue",
      xlab = "Patch area (m2, log scale)", ylab = "Species richness (log scale)", main = "Area effect")
 abline(sar, lwd = 2, col = "firebrick")
 legend("topleft", bty = "n", legend = paste("z =", round(coef(sar)[2], 2)))
 ```
 
-
-## Task 12. Regress species richness on the proximity index (log–log) and plot the relationship
+## Task 9. Regress species richness on the proximity index (log–log) and plot the relationship
 
 **Ecological question:** Are more isolated patches poorer in species?
 
-**Why:** Immigration should decrease with isolation, so isolated islands should receive fewer colonists and hold fewer species. Here isolation is measured with the proximity index, which takes into account the number, size and distance of neighbouring patches. **High proximity values mean a more isolated patch.**
+**Why:** Immigration should decrease with isolation, so isolated islands should receive fewer colonists and hold fewer species. Here isolation is measured with the proximity index, which takes into account the number, size and distance of neighboring patches. **High proximity values mean a more isolated patch.**
 
 **Hypotheses:** H0: slope = 0. H1: slope < 0 (because high proximity = isolated).
 
 ```{r}
 #| eval: false
-#| include: !expr isFALSE(show[["t12"]])
-# YOUR TURN: write your code for Task 12 here
+#| include: !expr isFALSE(show[["t9"]])
+# YOUR TURN: write your code for Task 9 here
 ```
 
 ```{r}
 #| label: iso
-#| include: !expr show[["t12"]]
+#| include: !expr show[["t9"]]
 iso <- lm(log10(S) ~ log10(Proximity), data = birds)
 summary(iso)
 ```
 
 ```{r}
-#| label: fig-t12
+#| label: fig-t9
 #| fig-cap: "Species richness against the proximity index (high = isolated)."
-#| include: !expr show[["t12"]]
+#| include: !expr show[["t9"]]
 plot(birds$Proximity, birds$S, log = "xy", pch = 19, col = "darkgreen",
      xlab = "Proximity index (log scale; high = isolated)", ylab = "Species richness (log scale)",
      main = "Isolation effect")
 abline(iso, lwd = 2, col = "firebrick")
 ```
 
-
-## Task 13. Fit a GLM of richness on area and proximity, test the area × proximity interaction, and plot predicted richness against area for well-connected and for isolated patches
+## Task 10. Fit a GLM of richness on area and proximity, test the area × proximity interaction, and plot predicted richness against area for well-connected and for isolated patches
 
 **Ecological question:** Which matters more for richness, patch size or isolation? Does isolation matter more in small patches?
 
-**Why:** Area and isolation act at the same time, and large patches may also be less isolated, so they must be analysed together. Richness is a count, so we use a GLM with a log link; *quasipoisson* allows the variance to be larger than the mean (overdispersion). The **rescue effect** predicts that immigration prevents extinction in small patches, so isolation should matter more in small patches: this is tested with an **area × isolation interaction**. For the plot, predict richness along the area gradient for a well-connected patch (10th percentile of proximity) and an isolated patch (90th percentile).
+**Why:** Area and isolation act at the same time, and large patches may also be less isolated, so they must be analyzed together. Richness is a count, so we use a GLM with a log link; *quasipoisson* allows the variance to be larger than the mean (overdispersion). The **rescue effect** predicts that immigration prevents extinction in small patches, so isolation should matter more in small patches: this is tested with an **area × isolation interaction**. For the plot, predict richness along the area gradient for a well-connected patch (10th percentile of proximity) and an isolated patch (90th percentile).
 
 ```{r}
 #| eval: false
-#| include: !expr isFALSE(show[["t13"]])
-# YOUR TURN: write your code for Task 13 here
+#| include: !expr isFALSE(show[["t10"]])
+# YOUR TURN: write your code for Task 10 here
 ```
 
 ```{r}
 #| label: combined
-#| include: !expr show[["t13"]]
+#| include: !expr show[["t10"]]
 combined.effect <- glm(S ~ log10(Area) + log10(Proximity), data = birds, family = quasipoisson)
 summary(combined.effect)
 
@@ -527,9 +422,9 @@ anova(combined.effect, inter, test = "F")         # p < 0.05 = interaction prese
 ```
 
 ```{r}
-#| label: fig-t13
+#| label: fig-t10
 #| fig-cap: "Richness against area, with predicted curves for well-connected (10th percentile) and isolated (90th percentile) patches."
-#| include: !expr show[["t13"]]
+#| include: !expr show[["t10"]]
 # Values of area for the predicted curves
 xA <- 10^seq(log10(min(birds$Area)), log10(max(birds$Area)), length.out = 100)
 
@@ -542,8 +437,7 @@ lines(xA, predict(combined.effect, data.frame(Area = xA, Proximity = isolated), 
 legend("topleft", bty = "n", lwd = 2, col = c("gold3", "darkred"), legend = c("well connected", "isolated"))
 ```
 
-
-## Task 14. Test the passive sampling hypothesis with three models (abundance ~ area, richness ~ abundance, richness ~ area + abundance) and plot the first two relationships
+## Task 11. Test the passive sampling hypothesis with three models (abundance ~ area, richness ~ abundance, richness ~ area + abundance) and plot the first two relationships
 
 **Ecological question:** Do large patches have more species because of area itself, or simply because they hold more individuals?
 
@@ -553,13 +447,13 @@ legend("topleft", bty = "n", lwd = 2, col = c("gold3", "darkred"), legend = c("w
 
 ```{r}
 #| eval: false
-#| include: !expr isFALSE(show[["t14"]])
-# YOUR TURN: write your code for Task 14 here
+#| include: !expr isFALSE(show[["t11"]])
+# YOUR TURN: write your code for Task 11 here
 ```
 
 ```{r}
 #| label: passive
-#| include: !expr show[["t14"]]
+#| include: !expr show[["t11"]]
 m_N   <- lm(log10(N) ~ log10(Area), data = birds)                              # (i)   more area -> more birds?
 m_SN  <- glm(S ~ log10(N), data = birds, family = quasipoisson)                # (ii)  more birds -> more species?
 m_SAN <- glm(S ~ log10(Area) + log10(N), data = birds, family = quasipoisson)  # (iii) area effect left once N is known?
@@ -570,11 +464,11 @@ summary(m_SAN)
 ```
 
 ```{r}
-#| label: fig-t14
+#| label: fig-t11
 #| fig-cap: "(a) Abundance against area. (b) Richness against abundance."
 #| fig-width: 9
 #| fig-height: 4.5
-#| include: !expr show[["t14"]]
+#| include: !expr show[["t11"]]
 xA <- 10^seq(log10(min(birds$Area)), log10(max(birds$Area)), length.out = 100)
 xN <- 10^seq(log10(min(birds$N)), log10(max(birds$N)), length.out = 100)
 
@@ -588,8 +482,7 @@ plot(birds$N, birds$S, log = "x", pch = 19, col = "purple4", xlab = "Total numbe
 lines(xN, predict(m_SN, data.frame(N = xN), type = "response"), lwd = 2)
 ```
 
-
-## Task 15. Test the habitat diversity hypothesis: regress habitat diversity on area, fit richness ~ area + habitat diversity, and plot both relationships
+## Task 12. Test the habitat diversity hypothesis: regress habitat diversity on area, fit richness ~ area + habitat diversity, and plot both relationships
 
 **Ecological question:** Do large patches have more species because they contain more habitat types?
 
@@ -597,13 +490,13 @@ lines(xN, predict(m_SN, data.frame(N = xN), type = "response"), lwd = 2)
 
 ```{r}
 #| eval: false
-#| include: !expr isFALSE(show[["t15"]])
-# YOUR TURN: write your code for Task 15 here
+#| include: !expr isFALSE(show[["t12"]])
+# YOUR TURN: write your code for Task 12 here
 ```
 
 ```{r}
 #| label: habdiv
-#| include: !expr show[["t15"]]
+#| include: !expr show[["t12"]]
 # Our own Shannon-Wiener function gives the same result as vegan::diversity()
 habdiv_own <- apply(cover, 1, function(x) { p <- x[x > 0] / sum(x); -sum(p * log(p)) })
 all.equal(unname(birds$HabDiv), unname(habdiv_own))
@@ -613,11 +506,11 @@ summary(glm(S ~ log10(Area) + HabDiv, data = birds, family = quasipoisson))     
 ```
 
 ```{r}
-#| label: fig-t15
+#| label: fig-t12
 #| fig-cap: "(a) Habitat diversity against area. (b) Richness against habitat diversity."
 #| fig-width: 9
 #| fig-height: 4.5
-#| include: !expr show[["t15"]]
+#| include: !expr show[["t12"]]
 xA <- 10^seq(log10(min(birds$Area)), log10(max(birds$Area)), length.out = 100)
 fitH <- lm(HabDiv ~ log10(Area), data = birds)
 
@@ -630,8 +523,7 @@ plot(birds$HabDiv, birds$S, pch = 19, col = "seagreen4", xlab = "Habitat diversi
 abline(lm(S ~ HabDiv, birds), lwd = 2)
 ```
 
-
-## Task 16. Fit one GLM of richness with standardised island, habitat and landscape predictors, and plot the standardised effects with their confidence intervals
+## Task 13. Fit one GLM of richness with standardized island, habitat and landscape predictors, and plot the standardized effects with their confidence intervals
 
 **Ecological question:** Which group of factors best explains richness: patch size and isolation (island), habitat inside the patch, or the surrounding landscape?
 
@@ -639,13 +531,13 @@ abline(lm(S ~ HabDiv, birds), lwd = 2)
 
 ```{r}
 #| eval: false
-#| include: !expr isFALSE(show[["t16"]])
-# YOUR TURN: write your code for Task 16 here
+#| include: !expr isFALSE(show[["t13"]])
+# YOUR TURN: write your code for Task 13 here
 ```
 
 ```{r}
 #| label: full
-#| include: !expr show[["t16"]]
+#| include: !expr show[["t13"]]
 full <- glm(S ~ scale(log10(Area)) + scale(log10(Proximity)) + scale(Shape) + scale(HabDiv) +
               scale(Natural.forest) + scale(Agriculture) + scale(Silviculture),
             data = birds, family = quasipoisson)
@@ -656,9 +548,9 @@ summary(full)
 ```
 
 ```{r}
-#| label: fig-t16
-#| fig-cap: "Standardised effects (with 95% confidence intervals) on species richness."
-#| include: !expr show[["t16"]]
+#| label: fig-t13
+#| fig-cap: "Standardized effects (with 95% confidence intervals) on species richness."
+#| include: !expr show[["t13"]]
 est <- coef(full)[-1]; ci <- confint.default(full)[-1, ]
 labs <- c("Area", "Proximity (isolation)", "Shape", "Habitat diversity", "Forest", "Agriculture", "Silviculture")
 par(mfrow = c(1, 1), mar = c(4.5, 11, 3, 1))
@@ -668,8 +560,7 @@ segments(ci[, 1], 7:1, ci[, 2], 7:1, lwd = 2); abline(v = 0, lty = 2)
 axis(2, 7:1, labs, las = 1)
 ```
 
-
-## Task 17. Measure nestedness with NODF, plot the sorted presence/absence matrix, and test NODF against a null model
+## Task 14. Measure nestedness with NODF, plot the sorted presence/absence matrix, and test NODF against a null model
 
 **Ecological question:** Are the species in poor patches a subset of those in rich patches?
 
@@ -677,55 +568,54 @@ axis(2, 7:1, labs, las = 1)
 
 ```{r}
 #| eval: false
-#| include: !expr isFALSE(show[["t17"]])
-# YOUR TURN: write your code for Task 17 here
+#| include: !expr isFALSE(show[["t14"]])
+# YOUR TURN: write your code for Task 14 here
 ```
 
 ```{r}
 #| label: nestedness
-#| include: !expr show[["t17"]]
+#| include: !expr show[["t14"]]
 nest <- nestednodf(species, order = TRUE)
 nest
 ```
 
 ```{r}
-#| label: fig-t17
+#| label: fig-t14
 #| fig-cap: "Presence/absence matrix sorted by nestedness (filled cells = species present in a patch)."
 #| fig-height: 6
-#| include: !expr show[["t17"]]
+#| include: !expr show[["t14"]]
 par(mar = c(1, 3, 10, 1))
 plot(nest, col = "steelblue4", names = TRUE, main = "", cex.axis = 0.7, las = 2)
 ```
 
 ```{r}
 #| label: nested-null
-#| include: !expr show[["t17"]]
+#| include: !expr show[["t14"]]
 # Null model: is NODF higher than expected given row and column totals? (one-sided test)
 nodf_fun  <- function(m) unname(nestednodf(m)$statistic["NODF"])
 nest_null <- oecosimu(pa * 1, nodf_fun, method = "quasiswap", nsimul = 199, alternative = "greater")
 nest_null
 ```
 
-
-## Task 18. Test the distance decay of community similarity (Spearman correlation and Mantel test) and draw a PCoA of the bird communities
+## Task 15. Test the distance decay of community similarity (Spearman correlation and Mantel test) and draw a PCoA of the bird communities
 
 **Ecological question:** Do nearby patches, or patches of similar size, share more species?
 
-**Why:** If species disperse poorly, nearby patches should be more similar (**distance decay of similarity**). Community composition may also change along the area gradient. We measure dissimilarity between patches with the **Jaccard index** (based on shared species), relate it to geographic distance, and summarise composition with an ordination (**PCoA**), where patches close together have similar species lists. Pairwise distances are not independent observations, so the significance is checked with a **Mantel permutation test**.
+**Why:** If species disperse poorly, nearby patches should be more similar (**distance decay of similarity**). Community composition may also change along the area gradient. We measure dissimilarity between patches with the **Jaccard index** (based on shared species), relate it to geographic distance, and summarize composition with an ordination (**PCoA**), where patches close together have similar species lists. Pairwise distances are not independent observations, so the significance is checked with a **Mantel permutation test**.
 
 ```{r}
 #| eval: false
-#| include: !expr isFALSE(show[["t18"]])
-# YOUR TURN: write your code for Task 18 here
+#| include: !expr isFALSE(show[["t15"]])
+# YOUR TURN: write your code for Task 15 here
 ```
 
 ```{r}
 #| label: decay
-#| include: !expr show[["t18"]]
+#| include: !expr show[["t15"]]
 km_x <- birds$Lon * cos(mean(birds$Lat) * pi / 180) * 111      # rough conversion to km
 km_y <- birds$Lat * 111
 geo  <- dist(cbind(km_x, km_y))
-# jac = Jaccard dissimilarity between patches, calculated in Task 9
+jac  <- dist(pa * 1, method = "binary")                        # Jaccard dissimilarity between patches
 cor.test(as.vector(geo), as.vector(jac), method = "spearman", exact = FALSE)
 
 # Mantel permutation test (valid p-value for distance matrices)
@@ -737,11 +627,11 @@ cor.test(pcoa[, 2], log10(birds$Area))
 ```
 
 ```{r}
-#| label: fig-t18
+#| label: fig-t15
 #| fig-cap: "(a) Distance decay of similarity. (b) PCoA of the bird communities (green = larger patches)."
 #| fig-width: 9
 #| fig-height: 4.5
-#| include: !expr show[["t18"]]
+#| include: !expr show[["t15"]]
 par(mfrow = c(1, 2), mar = c(4.5, 4.5, 3, 1), las = 1)
 plot(as.vector(geo), 1 - as.vector(jac), pch = 19, col = rgb(0, 0, 0, 0.2),
      xlab = "Distance between patches (km)", ylab = "Shared species (Jaccard similarity)",
@@ -753,12 +643,11 @@ plot(pcoa, pch = 19, cex = 1.6, col = cols, xlab = "Axis 1", ylab = "Axis 2",
      main = "(b) Community composition (green = larger patch)")
 ```
 
-
 # Bonus questions
 
-These tasks go further. Some of them use objects created in earlier tasks (for example, the species–area model of Task 11).
+These tasks go further. Some of them use objects created in earlier tasks (for example, the species–area model of Task 8).
 
-## Task 19. Fit linear, power and asymptotic species–area models, compare them with AICc and plot the three fitted curves
+## Task 16. Fit linear, power and asymptotic species–area models, compare them with AICc and plot the three fitted curves
 
 **Ecological question:** Does richness keep rising with area (power law), or does it level off (asymptote)?
 
@@ -772,13 +661,13 @@ These tasks go further. Some of them use objects created in earlier tasks (for e
 
 ```{r}
 #| eval: false
-#| include: !expr isFALSE(show[["t19"]])
-# YOUR TURN: write your code for Task 19 here
+#| include: !expr isFALSE(show[["t16"]])
+# YOUR TURN: write your code for Task 16 here
 ```
 
 ```{r}
 #| label: sar-models
-#| include: !expr show[["t19"]]
+#| include: !expr show[["t16"]]
 # Starting values for nls() come from simple regressions on the matching scale
 lin_asy <- lm(S ~ I(1 / Area), data = birds)
 
@@ -801,9 +690,9 @@ AICctab(linear, power, asymptotic,
 ```
 
 ```{r}
-#| label: fig-t19
+#| label: fig-t16
 #| fig-cap: "Linear, power and asymptotic species–area models."
-#| include: !expr show[["t19"]]
+#| include: !expr show[["t16"]]
 par(las = 1, bty = "l")
 plot(birds$Area, birds$S, pch = 16, col = "grey30",
      xlab = "Patch area (m2)", ylab = "Species richness (S)")
@@ -821,8 +710,7 @@ legend("topleft", legend = c("Linear", "Power", "Asymptotic"),
        col = c("red", "purple", "blue"), lty = 1, lwd = 2, bty = "n", cex = 0.9)
 ```
 
-
-## Task 20. Run a SLOSS analysis: add patches from the smallest to the largest, from the largest to the smallest and in 100 random orders, counting the species accumulated, and plot the three curves
+## Task 17. Run a SLOSS analysis: add patches from the smallest to the largest, from the largest to the smallest and in 100 random orders, counting the species accumulated, and plot the three curves
 
 **Ecological question:** For the same total area, is it better to protect a few large patches or many small ones?
 
@@ -830,13 +718,13 @@ legend("topleft", legend = c("Linear", "Power", "Asymptotic"),
 
 ```{r}
 #| eval: false
-#| include: !expr isFALSE(show[["t20"]])
-# YOUR TURN: write your code for Task 20 here
+#| include: !expr isFALSE(show[["t17"]])
+# YOUR TURN: write your code for Task 17 here
 ```
 
 ```{r}
 #| label: sloss
-#| include: !expr show[["t20"]]
+#| include: !expr show[["t17"]]
 # Vector with the area (m2) of each patch
 area <- birds$Area
 
@@ -854,9 +742,9 @@ large_first <- order(-area)                    # patch numbers from largest to s
 ```
 
 ```{r}
-#| label: fig-t20
+#| label: fig-t17
 #| fig-cap: "Species accumulation when adding patches from the smallest (blue) or the largest (red); grey lines show 100 random orders."
-#| include: !expr show[["t20"]]
+#| include: !expr show[["t17"]]
 par(mfrow = c(1, 1))
 plot(NA, xlim = c(0, sum(area)), ylim = c(0, ncol(pa)),
      xlab = "Cumulative area (m2)", ylab = "Cumulative number of species",
@@ -876,8 +764,7 @@ legend("bottomright", bty = "n", lwd = c(3, 3, 1), col = c("firebrick", "steelbl
        legend = c("largest patches first", "smallest patches first", "random order"))
 ```
 
-
-## Task 21. Fit a logistic regression of presence on area for each species, calculate the area at which each species has a 50% probability of presence (A50), and plot the area-demanding species
+## Task 18. Fit a logistic regression of presence on area for each species, calculate the area at which each species has a 50% probability of presence (A50), and plot the area-demanding species
 
 **Ecological question:** Which species need large patches, and which can persist in small ones?
 
@@ -885,13 +772,13 @@ legend("bottomright", bty = "n", lwd = c(3, 3, 1), col = c("firebrick", "steelbl
 
 ```{r}
 #| eval: false
-#| include: !expr isFALSE(show[["t21"]])
-# YOUR TURN: write your code for Task 21 here
+#| include: !expr isFALSE(show[["t18"]])
+# YOUR TURN: write your code for Task 18 here
 ```
 
 ```{r}
 #| label: species-level
-#| include: !expr show[["t21"]]
+#| include: !expr show[["t18"]]
 occ  <- colSums(pa)
 sel  <- names(occ)[occ >= 8 & occ <= nrow(pa) - 8]            # skip very rare / very common species
 fits <- lapply(sel, function(s) suppressWarnings(glm(pa[, s] ~ log10(birds$Area), family = binomial)))
@@ -907,14 +794,13 @@ ord <- order(A50[ok]); nm <- gsub("_", " ", names(A50)[ok])[ord]
 ```
 
 ```{r}
-#| label: fig-t21
+#| label: fig-t18
 #| fig-cap: "Patch area needed for a 50% probability of presence, per species (red = significant area effect)."
 #| fig-height: 7.5
-#| include: !expr show[["t21"]]
+#| include: !expr show[["t18"]]
 par(mfrow = c(1, 1), mar = c(4.5, 11, 3, 1))
 dotchart(A50[ok][ord], labels = nm, log = "x", pch = 19, cex = 0.7,
          color = ifelse(sig[ok][ord], "firebrick", "grey60"),
          xlab = "Patch area needed for 50% chance of presence (m2, log)",
          main = "Area-demanding species (red = significant)")
 ```
-
