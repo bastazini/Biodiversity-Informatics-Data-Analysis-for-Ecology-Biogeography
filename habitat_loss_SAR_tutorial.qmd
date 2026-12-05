@@ -1,0 +1,297 @@
+---
+title: "How many species do we lose when we lose habitat?"
+subtitle: "Estimating species loss with the species–area relationship (SAR)"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    toc-location: left
+    number-sections: false
+    code-fold: show
+    code-tools: true
+    theme: cosmo
+    embed-resources: true
+    fig-width: 7
+    fig-height: 5
+    fig-align: center
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+options(scipen = 999)   # avoid scientific notation
+set.seed(2026)
+```
+
+# What you will learn
+
+The species–area relationship (SAR) says that larger areas hold more species. If that is true, **reducing the area of a habitat should reduce the number of species**, and the SAR lets us put a number on how many. In this tutorial you will use the bird data from wet-grassland patches to:
+
+1. fit a SAR as a power law with the `sars` package;
+2. predict richness for areas larger than those sampled;
+3. estimate how many species a patch would keep after losing part of its habitat;
+4. calculate the proportion of species that survive for any percentage of habitat loss, and plot it.
+
+# The idea and the equations
+
+**The SAR as a power law.** The number of species *S* in an area *A* is
+
+$$S = c\,A^{z}$$
+
+where *c* is a constant (the richness of one unit of area) and *z* is the slope of the relationship on log–log axes: it controls how fast richness increases with area.
+
+**Richness after habitat loss.** Suppose a habitat has an original area $A_1$ with $S_1$ species, and it is reduced to an area $A_2$. Both areas follow the same power law:
+
+$$S_1 = c\,A_1^{z} \qquad S_2 = c\,A_2^{z}$$
+
+Dividing the second equation by the first, the constant *c* cancels out:
+
+$$\frac{S_2}{S_1} = \left(\frac{A_2}{A_1}\right)^{z} \qquad\Longrightarrow\qquad S_2 = \left(\frac{A_2}{A_1}\right)^{z} S_1$$
+
+This is the key result: **to estimate the species remaining after habitat loss you only need *z*, the original area and the original richness.**
+
+**Number of species lost.** If the area *A* is reduced to an area *a*, the number of species lost is the difference between the two points on the curve (@fig-concept):
+
+$$\Delta S = S(A) - S(a) = c\,\left(A^{z} - a^{z}\right)$$
+
+**Proportion of surviving species.** If a fraction *L* of the area is lost (for example, *L* = 0.5 for 50%), the remaining area is $A_2 = (1 - L)A_1$, so
+
+$$\frac{S_2}{S_1} = (1 - L)^{z}$$
+
+This proportion does not depend on the original area or richness, only on *z* and on how much habitat is lost.
+
+| Symbol | Meaning |
+|:-------|:--------|
+| $S$ | Number of species |
+| $A$ | Area |
+| $c$ | Constant of the SAR (richness of one unit of area) |
+| $z$ | Slope of the SAR on log–log axes |
+| $A_1$, $S_1$ | Original area and original richness |
+| $A_2$, $S_2$ | Area and richness after habitat loss |
+| $\Delta S$ | Number of species lost |
+| $L$ | Proportion of area lost |
+
+::: {.callout-note}
+## Assumptions of this method
+- The SAR measured among patches describes how richness changes **within** a patch when it shrinks.
+- Species disappear **immediately** after the habitat is lost (no time lag), so the estimate is the richness once the community has reached a new equilibrium.
+- The same *z* applies at all areas, including the smaller area *a*.
+- Predictions outside the range of the sampled areas are extrapolations and are less reliable.
+:::
+
+# Step 1. Load the data
+
+The `sars` package needs a table with the **area in the first column** and the **richness in the second**. We create it from the `birds` data and convert the area from m² to hectares (ha), which is easier to read (1 ha = 10,000 m²). The value of *z* does not depend on the unit.
+
+```{r}
+#| label: load
+# install.packages("sars")    # once, if needed
+library(sars)
+
+birds <- read.csv("dataset Influence of habitat structure and spatial configuration on bird abundance in wet grassland patches.csv")
+birds <- birds[!is.na(birds$Area), ]                                  # drop the empty last row
+
+species <- birds[, (which(names(birds) == "Tall") + 1):ncol(birds)]   # abundance matrix (patches x species)
+birds$S <- rowSums(species > 0)                                       # species richness per patch
+
+# Data for the sars package: column 1 = area, column 2 = richness
+df <- data.frame(area = birds$Area, S = birds$S)
+head(df)
+```
+
+# Step 2. Fit the SAR as a power law
+
+`sar_power()` fits $S = c\,A^{z}$ by non-linear least squares.
+
+```{r}
+#| label: fit
+fit <- sar_power(df)
+summary(fit)
+```
+
+```{r}
+#| label: fig-sar
+#| fig-cap: "Species–area relationship of the grassland patches, fitted with a power law."
+par(mfrow = c(1, 1))
+plot(fit, ModTitle = "SAR")
+```
+
+We store the two parameters and the confidence interval of *z*, because we will use them in the next steps.
+
+```{r}
+#| label: pars
+c_hat <- fit$par[["c"]]                                  # constant c
+z_hat <- fit$par[["z"]]                                  # slope z
+z_ci  <- summary(fit)$Parameters["z", c("2.5%", "97.5%")]   # 95% confidence interval of z
+
+round(c(c = c_hat, z = z_hat, z_low = z_ci[[1]], z_high = z_ci[[2]]), 3)
+```
+
+The fitted relationship is $S = `r round(c_hat, 1)`\,A^{`r round(z_hat, 2)`}$ (area in ha), with *z* = `r round(z_hat, 2)` (95% confidence interval `r round(z_ci[[1]], 2)`–`r round(z_ci[[2]], 2)`).
+
+# Step 3. Predict richness for larger areas
+
+`sar_pred()` uses the fitted model to predict the richness of any area.
+
+```{r}
+#| label: pred
+pred <- sar_pred(fit, area = c(200000, 300000, 500000))              # areas
+pred
+```
+
+
+
+# Step 4. Estimate richness after habitat loss
+
+First, write the equation $S_2 = (A_2/A_1)^{z}\,S_1$ as a function:
+
+```{r}
+#| label: fun
+# Richness after habitat loss
+# A1 = original area, A2 = area after habitat loss, S1 = original richness, z = SAR slope
+S_after_loss <- function(A1, A2, S1, z) {
+  S2 <- ((A2 / A1)^z) * S1
+  return(S2)
+}
+```
+
+Next, choose the habitat that will lose area. Here we use the **largest patch** of the dataset, but you can choose any patch.
+
+```{r}
+#| label: focal
+focal <- which.max(df$area)          # position of the largest patch
+A1 <- df$area[focal]                 # original area
+S1 <- df$S[focal]                    # original richness
+c(patch = birds$Patch[focal], area_ha = round(A1, 2), richness = S1)
+```
+
+How many species would be left if this patch were reduced to 3 m^2?
+
+```{r}
+#| label: example
+A2 <- 3                                      # area after habitat loss
+S2 <- S_after_loss(A1, A2, S1, z_hat)
+S2
+```
+
+The patch of `r round(A1, 1)` m^2 has `r S1` species. If it is reduced to `r A2` m^2, we expect about **`r round(S2)` species**, which is a loss of `r round(S1 - S2)` species (`r round(100 * (S1 - S2) / S1)`%).
+
+Now do the same for losses from 10% to 90% of the area:
+
+```{r}
+#| label: tbl-loss
+#| tbl-cap: "Estimated richness of the largest patch after losing 10% to 90% of its area."
+loss  <- seq(10, 90, by = 10)                # percentage of area lost
+A2    <- A1 * (1 - loss / 100)               # area remaining (ha)
+S2    <- S_after_loss(A1, A2, S1, z_hat)     # richness remaining
+
+tab_loss <- data.frame("Area lost (%)"        = loss,
+                       "Area remaining"  = round(A2, 2),
+                       "Species remaining"    = round(S2, 1),
+                       "Species lost"         = round(S1 - S2, 1),
+                       "Species lost (%)"     = round(100 * (S1 - S2) / S1, 1),
+                       check.names = FALSE)
+knitr::kable(tab_loss)
+```
+
+@fig-concept shows what this calculation means on the SAR curve, using the largest patch (*A*) and a loss of 50% of its area (*a* is the area that is left). The vertical distance between the two horizontal dashed lines is the number of species lost, $\Delta S$.
+
+```{r}
+#| label: fig-concept
+#| fig-cap: "Species lost when the area is reduced from A to a. The curve is the SAR fitted to the bird data; the vertical distance ΔS is the number of species lost."
+#| fig-width: 9
+#| fig-height: 5
+a  <- 0.5 * A1                                       # remaining area (50% loss)
+Sf <- function(x) c_hat * x^z_hat                    # fitted SAR: S = c * A^z
+xs <- seq(0, A1 * 1.2, length.out = 300)
+
+par(mar = c(5, 4, 1, 1), las = 1)
+plot(NA, xlim = c(-0.22 * A1, A1 * 1.75), ylim = c(-0.27 * Sf(A1), Sf(A1) * 1.25),
+     axes = FALSE, xlab = "", ylab = "")
+lines(xs, Sf(xs), lwd = 4)                                                   # SAR curve
+segments(0, 0, A1 * 1.22, 0); segments(0, 0, 0, Sf(A1) * 1.12)              # axes
+segments(a, 0, a, Sf(a), lty = 2); segments(A1, 0, A1, Sf(A1), lty = 2)     # dashed guides
+segments(0, Sf(a), a, Sf(a), lty = 2); segments(0, Sf(A1), A1, Sf(A1), lty = 2)
+
+text(-0.01 * A1, Sf(A1), "S(A)", pos = 2); text(-0.01 * A1, Sf(a), "S(a)", pos = 2)
+arrows(-0.14 * A1, Sf(a), -0.14 * A1, Sf(A1), code = 3, length = 0.08, lwd = 1.5)
+text(-0.17 * A1, (Sf(a) + Sf(A1)) / 2, expression(Delta * S), cex = 1.3)    # species lost
+
+y0 <- -0.06 * Sf(A1)
+arrows(0, y0, a, y0, code = 3, length = 0.08, lwd = 1.5)                    # area left
+arrows(a, y0, A1, y0, code = 3, length = 0.08, lwd = 1.5)                   # area lost
+text(a / 2, y0 * 2.1, "a  (area left)", cex = 1.1)
+text((a + A1) / 2, y0 * 2.1, "A - a  (area lost)", cex = 1.1)
+text(A1 * 0.5, -0.23 * Sf(A1), "Habitat area", cex = 1.2)
+text(-0.22 * A1, Sf(A1) * 1.2, "Number of species (S)", pos = 4, cex = 1.1)
+
+text(A1 * 1.3, Sf(A1) * 0.75, expression(S(A) == c * A^z), pos = 4, cex = 1.4)
+text(A1 * 1.3, Sf(A1) * 0.58, expression(Delta * S == S(A) - S(a)), pos = 4, cex = 1.2)
+text(A1 * 1.3, Sf(A1) * 0.46, expression(Delta * S == c * (A^z - a^z)), pos = 4, cex = 1.2)
+```
+
+# Step 5. Proportion of surviving species
+
+Because $S_2/S_1 = (1 - L)^{z}$, we can calculate the proportion of species that survive for any percentage of habitat loss, without knowing the original area or richness.
+
+```{r}
+#| label: prop
+# Proportion of surviving species as a function of the percentage of area lost
+prop_surviving <- function(z, loss_percent) {
+  (1 - loss_percent / 100)^z
+}
+
+loss <- seq(10, 100, by = 10)                          # percentage of area lost
+prop <- prop_surviving(z_hat, loss) * 100              # convert to %
+data.frame("Area lost (%)" = loss, "Species surviving (%)" = round(prop, 1), check.names = FALSE)
+```
+
+```{r}
+#| label: fig-surv
+#| fig-cap: "Percentage of species that survive as a function of the percentage of habitat lost. The red line uses the estimated z; the shaded band is the 95% confidence interval of z; the dotted line is the 1:1 reference (species lost = area lost)."
+L <- seq(0, 100, by = 1)                               # finer sequence for a smooth curve
+surv <- function(z) prop_surviving(z, L) * 100
+
+par(mar = c(4.5, 4.5, 3, 1), las = 1, bty = "l")
+plot(L, surv(z_hat), type = "n", ylim = c(0, 100), xlab = "Habitat loss (% of area)",
+     ylab = "Surviving species (%)", main = "Species loss caused by habitat loss")
+polygon(c(L, rev(L)), c(surv(z_ci[[1]]), rev(surv(z_ci[[2]]))),
+        col = adjustcolor("red", 0.2), border = NA)                             # uncertainty of z
+abline(a = 100, b = -1, lty = 3, col = "grey50")                                # 1:1 line
+lines(L, surv(z_hat), col = "red", lwd = 3)                                     # estimated z
+segments(50, 0, 50, surv(z_hat)[L == 50], lty = 2)
+segments(0, surv(z_hat)[L == 50], 50, surv(z_hat)[L == 50], lty = 2)
+points(50, surv(z_hat)[L == 50], pch = 19, cex = 1.3)
+legend("topright", bty = "n", lwd = c(3, 1), lty = c(1, 3), col = c("red", "grey50"),
+       legend = c(sprintf("z = %.2f (95%% CI %.2f-%.2f)", z_hat, z_ci[[1]], z_ci[[2]]),
+                  "1:1 line (species lost = area lost)"))
+```
+
+```{r}
+#| label: nums
+#| include: false
+s50  <- prop_surviving(z_hat, 50) * 100
+s90  <- prop_surviving(z_hat, 90) * 100
+s50l <- prop_surviving(z_ci[[1]], 50) * 100
+s50h <- prop_surviving(z_ci[[2]], 50) * 100
+```
+
+**Reading the curve.** With *z* = `r round(z_hat, 2)`, losing half of the area is expected to remove about `r round(100 - s50)`% of the species (`r round(s50)`% survive; with the confidence interval of *z*, between `r round(s50h)`% and `r round(s50l)`% survive). Losing 90% of the area would remove about `r round(100 - s90)`% of the species. The curve lies **above** the 1:1 line: because *z* is smaller than 1, we lose proportionally fewer species than area, at least at first. The curve drops fast when the last remnants of habitat are lost.
+
+# Limitations to keep in mind
+
+- **Time lag.** After habitat loss, species do not all disappear at once. The SAR estimate is the richness expected **after** the community reaches a new equilibrium, so part of the loss can be an "extinction debt" that is paid later.
+- **Which species are lost.** The method assumes a smooth loss of species with area. In reality, habitat specialists and species with small populations are usually lost first, and the loss depends on **where** the habitat disappears.
+- **Which *z*?** The value of *z* depends on the system and on how the SAR was measured. Here *z* comes from comparing different patches, while habitat loss shrinks a single patch. The confidence interval of *z* is an important part of the uncertainty (shaded band in @fig-surv).
+- **Extrapolation.** Estimates outside the range of sampled areas (here, about 0.3 to 16 ha) are much less reliable.
+
+# Your turn
+
+1. Repeat Step 4 with another patch (for example, the smallest, `which.min(df$area)`). Is the *proportion* of species lost the same for the same percentage of area lost? Why?
+2. How much habitat can be lost before **10%** of the species disappear? (Hint: solve $(1 - L)^{z} = 0.9$ for *L*.)
+3. Fit a different SAR model with the `sars` package (for example, `sar_expo()` or `sar_asymp()`) and compare how the estimates of species loss change.
+4. Plot the survival curve for several values of *z* (for example, 0.15, 0.25, 0.35 and 0.45) on the same figure. How does the slope of the SAR change the effect of habitat loss?
+
