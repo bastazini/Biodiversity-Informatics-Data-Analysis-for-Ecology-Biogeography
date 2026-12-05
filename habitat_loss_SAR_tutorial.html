@@ -3355,7 +3355,7 @@ Assumptions of this method
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sars)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>birds <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;dataset_birds.csv&quot;</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>birds <span class="ot">&lt;-</span> birds[<span class="sc">!</span><span class="fu">is.na</span>(birds<span class="sc">$</span>Area), ]                                  <span class="co"># drop the empty last row</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>species <span class="ot">&lt;-</span> birds[, (<span class="fu">which</span>(<span class="fu">names</span>(birds) <span class="sc">==</span> <span class="st">&quot;Tall&quot;</span>) <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="fu">ncol</span>(birds)]   <span class="co"># abundance matrix (patches x species)</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>birds<span class="sc">$</span>S <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(species <span class="sc">&gt;</span> <span class="dv">0</span>)                                       <span class="co"># species richness per patch</span></span>
@@ -4317,7 +4317,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb20-96"><a href="#cb20-96" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sars)</span>
 <span id="cb20-97"><a href="#cb20-97" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-98"><a href="#cb20-98" aria-hidden="true" tabindex="-1"></a>birds <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;dataset_birds.csv&quot;</span>)</span>
-<span id="cb20-99"><a href="#cb20-99" aria-hidden="true" tabindex="-1"></a>birds <span class="ot">&lt;-</span> birds[<span class="sc">!</span><span class="fu">is.na</span>(birds<span class="sc">$</span>Area), ]                                  <span class="co"># drop the empty last row</span></span>
+<span id="cb20-99"><a href="#cb20-99" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-100"><a href="#cb20-100" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-101"><a href="#cb20-101" aria-hidden="true" tabindex="-1"></a>species <span class="ot">&lt;-</span> birds[, (<span class="fu">which</span>(<span class="fu">names</span>(birds) <span class="sc">==</span> <span class="st">&quot;Tall&quot;</span>) <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="fu">ncol</span>(birds)]   <span class="co"># abundance matrix (patches x species)</span></span>
 <span id="cb20-102"><a href="#cb20-102" aria-hidden="true" tabindex="-1"></a>birds<span class="sc">$</span>S <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(species <span class="sc">&gt;</span> <span class="dv">0</span>)                                       <span class="co"># species richness per patch</span></span>

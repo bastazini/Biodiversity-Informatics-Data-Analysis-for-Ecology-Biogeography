@@ -136,7 +136,6 @@ library(vegan)
 
 birds <- read.csv("dataset_birds.csv")
 
-birds <- birds[!is.na(birds$Area), ]                         # drop the empty last row
 names(birds)                                                 # check the column names
 
 species <- birds[, (which(names(birds) == "Tall") + 1):ncol(birds)]   # abundance matrix (patches x species)

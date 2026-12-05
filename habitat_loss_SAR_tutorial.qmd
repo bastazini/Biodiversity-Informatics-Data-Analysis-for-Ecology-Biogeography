@@ -92,7 +92,7 @@ The `sars` package needs a table with the **area in the first column** and the *
 library(sars)
 
 birds <- read.csv("dataset_birds.csv")
-birds <- birds[!is.na(birds$Area), ]                                  # drop the empty last row
+
 
 species <- birds[, (which(names(birds) == "Tall") + 1):ncol(birds)]   # abundance matrix (patches x species)
 birds$S <- rowSums(species > 0)                                       # species richness per patch
