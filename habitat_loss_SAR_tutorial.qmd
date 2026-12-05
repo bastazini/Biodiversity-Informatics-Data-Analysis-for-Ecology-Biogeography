@@ -91,7 +91,7 @@ The `sars` package needs a table with the **area in the first column** and the *
 # install.packages("sars")    # once, if needed
 library(sars)
 
-birds <- read.csv("dataset Influence of habitat structure and spatial configuration on bird abundance in wet grassland patches.csv")
+birds <- read.csv("dataset_birds.csv")
 birds <- birds[!is.na(birds$Area), ]                                  # drop the empty last row
 
 species <- birds[, (which(names(birds) == "Tall") + 1):ncol(birds)]   # abundance matrix (patches x species)

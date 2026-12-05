@@ -134,7 +134,7 @@ Load the data and create the objects you will use in all tasks: the abundance ma
 # install.packages("vegan")      # once, if needed
 library(vegan)
 
-birds <- read.csv("dataset Influence of habitat structure and spatial configuration on bird abundance in wet grassland patches.csv")
+birds <- read.csv("dataset_birds.csv")
 
 birds <- birds[!is.na(birds$Area), ]                         # drop the empty last row
 names(birds)                                                 # check the column names
