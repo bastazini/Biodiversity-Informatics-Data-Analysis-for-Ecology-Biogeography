@@ -592,7 +592,7 @@ plot(nest, col = "steelblue4", names = TRUE, main = "", cex.axis = 0.7, las = 2)
 #| include: !expr show[["t14"]]
 # Null model: is NODF higher than expected given row and column totals? (one-sided test)
 nodf_fun  <- function(m) unname(nestednodf(m)$statistic["NODF"])
-nest_null <- oecosimu(pa * 1, nodf_fun, method = "quasiswap", nsimul = 199, alternative = "greater")
+nest_null <- oecosimu(pa * 1, nodf_fun, method = "quasiswap", nsimul = 999, alternative = "greater")
 nest_null
 ```
 
@@ -612,7 +612,7 @@ nest_null
 #| label: decay
 #| include: !expr show[["t15"]]
 km_x <- birds$Lon * cos(mean(birds$Lat) * pi / 180) * 111      # rough conversion to km
-km_y <- birds$Lat * 111
+km_y <- birds$Lat * 111                                      
 geo  <- dist(cbind(km_x, km_y))
 jac  <- dist(pa * 1, method = "binary")                        # Jaccard dissimilarity between patches
 cor.test(as.vector(geo), as.vector(jac), method = "spearman", exact = FALSE)
