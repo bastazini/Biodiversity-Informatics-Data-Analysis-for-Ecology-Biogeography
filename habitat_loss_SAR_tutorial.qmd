@@ -47,11 +47,9 @@ where *c* is a constant (the richness of one unit of area) and *z* is the slope 
 
 $$S_1 = c\,A_1^{z} \qquad S_2 = c\,A_2^{z}$$
 
-Dividing the second equation by the first, the constant *c* cancels out:
 
-$$\frac{S_2}{S_1} = \left(\frac{A_2}{A_1}\right)^{z} \qquad\Longrightarrow\qquad S_2 = \left(\frac{A_2}{A_1}\right)^{z} S_1$$
 
-This is the key result: **to estimate the species remaining after habitat loss you only need *z*, the original area and the original richness.**
+To estimate the species remaining after habitat loss you only need *z*, the original area and the original richness.
 
 **Number of species lost.** If the area *A* is reduced to an area *a*, the number of species lost is the difference between the two points on the curve (@fig-concept):
 
@@ -84,7 +82,7 @@ This proportion does not depend on the original area or richness, only on *z* an
 
 # Step 1. Load the data
 
-The `sars` package needs a table with the **area in the first column** and the **richness in the second**. We create it from the `birds` data and convert the area from m² to hectares (ha), which is easier to read (1 ha = 10,000 m²). The value of *z* does not depend on the unit.
+The `sars` package needs a table with the **area in the first column** and the **richness in the second**. We create it from the `birds` data. The value of *z* does not depend on the unit.
 
 ```{r}
 #| label: load
@@ -130,7 +128,7 @@ z_ci  <- summary(fit)$Parameters["z", c("2.5%", "97.5%")]   # 95% confidence int
 round(c(c = c_hat, z = z_hat, z_low = z_ci[[1]], z_high = z_ci[[2]]), 3)
 ```
 
-The fitted relationship is $S = `r round(c_hat, 1)`\,A^{`r round(z_hat, 2)`}$ (area in ha), with *z* = `r round(z_hat, 2)` (95% confidence interval `r round(z_ci[[1]], 2)`–`r round(z_ci[[2]], 2)`).
+The fitted relationship is $S = `r round(c_hat, 1)`\,A^{`r round(z_hat, 2)`}$ (area in m^2), with *z* = `r round(z_hat, 2)` (95% confidence interval `r round(z_ci[[1]], 2)`–`r round(z_ci[[2]], 2)`).
 
 # Step 3. Predict richness for larger areas
 
@@ -165,7 +163,7 @@ Next, choose the habitat that will lose area. Here we use the **largest patch** 
 focal <- which.max(df$area)          # position of the largest patch
 A1 <- df$area[focal]                 # original area
 S1 <- df$S[focal]                    # original richness
-c(patch = birds$Patch[focal], area_ha = round(A1, 2), richness = S1)
+c(patch = birds$Patch[focal], area_m2 = round(A1, 2), richness = S1)
 ```
 
 How many species would be left if this patch were reduced to 3 m^2?
@@ -185,7 +183,7 @@ Now do the same for losses from 10% to 90% of the area:
 #| label: tbl-loss
 #| tbl-cap: "Estimated richness of the largest patch after losing 10% to 90% of its area."
 loss  <- seq(10, 90, by = 10)                # percentage of area lost
-A2    <- A1 * (1 - loss / 100)               # area remaining (ha)
+A2    <- A1 * (1 - loss / 100)               # area remaining
 S2    <- S_after_loss(A1, A2, S1, z_hat)     # richness remaining
 
 tab_loss <- data.frame("Area lost (%)"        = loss,
@@ -286,7 +284,6 @@ s50h <- prop_surviving(z_ci[[2]], 50) * 100
 - **Time lag.** After habitat loss, species do not all disappear at once. The SAR estimate is the richness expected **after** the community reaches a new equilibrium, so part of the loss can be an "extinction debt" that is paid later.
 - **Which species are lost.** The method assumes a smooth loss of species with area. In reality, habitat specialists and species with small populations are usually lost first, and the loss depends on **where** the habitat disappears.
 - **Which *z*?** The value of *z* depends on the system and on how the SAR was measured. Here *z* comes from comparing different patches, while habitat loss shrinks a single patch. The confidence interval of *z* is an important part of the uncertainty (shaded band in @fig-surv).
-- **Extrapolation.** Estimates outside the range of sampled areas (here, about 0.3 to 16 ha) are much less reliable.
 
 # Your turn
 

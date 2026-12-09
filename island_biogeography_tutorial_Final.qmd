@@ -38,9 +38,9 @@ set.seed(2026)          # defining seed for random steps
 ## after the vector:   show[] <- FALSE
 ## =============================================================================
 show <- c(data = TRUE,
-          t1  = TRUE, t2  = TRUE, t3  = TRUE, t4  = TRUE, t5  = TRUE,
-          t6  = TRUE, t7  = TRUE, t8  = TRUE, t9  = TRUE, t10 = TRUE,
-          t11 = TRUE, t12 = TRUE, t13 = TRUE, t14 = TRUE, t15 = TRUE,
+          t1  = FALSE, t2  = TRUE, t3  = FALSE, t4  = TRUE, t5  = TRUE,
+          t6  = FALSE, t7  = TRUE, t8  = TRUE, t9  = FALSE, t10 = TRUE,
+          t11 = TRUE, t12 = FALSE, t13 = TRUE, t14 = TRUE, t15 = TRUE,
           t16 = TRUE, t17 = TRUE, t18 = TRUE)
 # show[] <- FALSE
 ```
@@ -104,7 +104,7 @@ Complete this table in your report. Add one row for each function you use.
 
 # About the data
 
-Bird counts in 60 grassland patches ("habitat islands"), grouped in 10 sites. Source: Silva et al. (2026), *Influence of habitat structure and spatial configuration on bird abundance in wet grassland patches*, data at <https://zenodo.org/records/22853918>.
+Bird counts in 60 grassland patches ("habitat islands"), grouped in 10 sites. Source: [Silva et al. (2026)](https://link.springer.com/article/10.1007/s10531-026-03518-2), *Influence of habitat structure and spatial configuration on bird abundance in wet grassland patches*, data at <https://zenodo.org/records/22853918>.
 
 Each **row is a patch**. The columns are the patch and landscape variables, followed by one column per bird species (number of individuals).
 
@@ -667,19 +667,20 @@ These tasks go further. Some of them use objects created in earlier tasks (for e
 ```{r}
 #| label: sar-models
 #| include: !expr show[["t16"]]
-# Starting values for nls() come from simple regressions on the matching scale
-lin_asy <- lm(S ~ I(1 / Area), data = birds)
+# Starting values for nls() come from simple regressions 
+sar <- lm(log10(S) ~ log10(Area), data = birds)
 
-# Linear model
+#Linear model
 linear <- lm(S ~ Area, data = birds)
 
 # Power law:   S = c * Area^z
 power <- nls(S ~ c * Area^z, data = birds,
-             start = list(c = 10^coef(sar)[1], z = coef(sar)[2]))
+             start = list(c = exp(coef(sar)[1]), z = coef(sar)[2]))
+
 
 # Asymptotic:  S = a + b / Area   (b < 0: rises and levels off at a)
 asymptotic <- nls(S ~ a + b / Area, data = birds,
-                  start = list(a = coef(lin_asy)[1], b = coef(lin_asy)[2]))
+                  start = list(a = coef(sar)[1], b = coef(sar)[2]))
 
 # ---- Compare models using AICc ----
 # install.packages("bbmle") if not installed

@@ -3276,9 +3276,7 @@ window.Quarto = {
 <p>where <em>c</em> is a constant (the richness of one unit of area) and <em>z</em> is the slope of the relationship on log–log axes: it controls how fast richness increases with area.</p>
 <p><strong>Richness after habitat loss.</strong> Suppose a habitat has an original area <span class="math inline">\(A_1\)</span> with <span class="math inline">\(S_1\)</span> species, and it is reduced to an area <span class="math inline">\(A_2\)</span>. Both areas follow the same power law:</p>
 <p><span class="math display">\[S_1 = c\,A_1^{z} \qquad S_2 = c\,A_2^{z}\]</span></p>
-<p>Dividing the second equation by the first, the constant <em>c</em> cancels out:</p>
-<p><span class="math display">\[\frac{S_2}{S_1} = \left(\frac{A_2}{A_1}\right)^{z} \qquad\Longrightarrow\qquad S_2 = \left(\frac{A_2}{A_1}\right)^{z} S_1\]</span></p>
-<p>This is the key result: <strong>to estimate the species remaining after habitat loss you only need <em>z</em>, the original area and the original richness.</strong></p>
+<p>To estimate the species remaining after habitat loss you only need <em>z</em>, the original area and the original richness.</p>
 <p><strong>Number of species lost.</strong> If the area <em>A</em> is reduced to an area <em>a</em>, the number of species lost is the difference between the two points on the curve (<a href="#fig-concept" class="quarto-xref">Figure 2</a>):</p>
 <p><span class="math display">\[\Delta S = S(A) - S(a) = c\,\left(A^{z} - a^{z}\right)\]</span></p>
 <p><strong>Proportion of surviving species.</strong> If a fraction <em>L</em> of the area is lost (for example, <em>L</em> = 0.5 for 50%), the remaining area is <span class="math inline">\(A_2 = (1 - L)A_1\)</span>, so</p>
@@ -3347,7 +3345,7 @@ Assumptions of this method
 </section>
 <section id="step-1.-load-the-data" class="level1">
 <h1>Step 1. Load the data</h1>
-<p>The <code>sars</code> package needs a table with the <strong>area in the first column</strong> and the <strong>richness in the second</strong>. We create it from the <code>birds</code> data and convert the area from m² to hectares (ha), which is easier to read (1 ha = 10,000 m²). The value of <em>z</em> does not depend on the unit.</p>
+<p>The <code>sars</code> package needs a table with the <strong>area in the first column</strong> and the <strong>richness in the second</strong>. We create it from the <code>birds</code> data. The value of <em>z</em> does not depend on the unit.</p>
 <div class="cell">
 <details open class="code-fold">
 <summary>Code</summary>
@@ -3445,7 +3443,7 @@ Figure 1: Species–area relationship of the grassland patches, fitted with a p
  0.187  0.448  0.319  0.576 </code></pre>
 </div>
 </div>
-<p>The fitted relationship is <span class="math inline">\(S = 0.2\,A^{0.45}\)</span> (area in ha), with <em>z</em> = 0.45 (95% confidence interval 0.32–0.58).</p>
+<p>The fitted relationship is <span class="math inline">\(S = 0.2\,A^{0.45}\)</span> (area in m^2), with <em>z</em> = 0.45 (95% confidence interval 0.32–0.58).</p>
 </section>
 <section id="step-3.-predict-richness-for-larger-areas" class="level1">
 <h1>Step 3. Predict richness for larger areas</h1>
@@ -3488,10 +3486,10 @@ This is a sar_pred object:
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>focal <span class="ot">&lt;-</span> <span class="fu">which.max</span>(df<span class="sc">$</span>area)          <span class="co"># position of the largest patch</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>A1 <span class="ot">&lt;-</span> df<span class="sc">$</span>area[focal]                 <span class="co"># original area</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>S1 <span class="ot">&lt;-</span> df<span class="sc">$</span>S[focal]                    <span class="co"># original richness</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">patch =</span> birds<span class="sc">$</span>Patch[focal], <span class="at">area_ha =</span> <span class="fu">round</span>(A1, <span class="dv">2</span>), <span class="at">richness =</span> S1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">patch =</span> birds<span class="sc">$</span>Patch[focal], <span class="at">area_m2 =</span> <span class="fu">round</span>(A1, <span class="dv">2</span>), <span class="at">richness =</span> S1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>      patch     area_ha    richness 
+<pre><code>      patch     area_m2    richness 
    &quot;Ba_7_9&quot; &quot;160207.13&quot;        &quot;42&quot; </code></pre>
 </div>
 </div>
@@ -3513,7 +3511,7 @@ This is a sar_pred object:
 <details open class="code-fold">
 <summary>Code</summary>
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>loss  <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">90</span>, <span class="at">by =</span> <span class="dv">10</span>)                <span class="co"># percentage of area lost</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>A2    <span class="ot">&lt;-</span> A1 <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> loss <span class="sc">/</span> <span class="dv">100</span>)               <span class="co"># area remaining (ha)</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>A2    <span class="ot">&lt;-</span> A1 <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> loss <span class="sc">/</span> <span class="dv">100</span>)               <span class="co"># area remaining</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>S2    <span class="ot">&lt;-</span> <span class="fu">S_after_loss</span>(A1, A2, S1, z_hat)     <span class="co"># richness remaining</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>tab_loss <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="st">&quot;Area lost (%)&quot;</span>        <span class="ot">=</span> loss,</span>
@@ -3735,7 +3733,6 @@ Figure 3: Percentage of species that survive as a function of the percentage of
 <li><strong>Time lag.</strong> After habitat loss, species do not all disappear at once. The SAR estimate is the richness expected <strong>after</strong> the community reaches a new equilibrium, so part of the loss can be an “extinction debt” that is paid later.</li>
 <li><strong>Which species are lost.</strong> The method assumes a smooth loss of species with area. In reality, habitat specialists and species with small populations are usually lost first, and the loss depends on <strong>where</strong> the habitat disappears.</li>
 <li><strong>Which <em>z</em>?</strong> The value of <em>z</em> depends on the system and on how the SAR was measured. Here <em>z</em> comes from comparing different patches, while habitat loss shrinks a single patch. The confidence interval of <em>z</em> is an important part of the uncertainty (shaded band in <a href="#fig-surv" class="quarto-xref">Figure 3</a>).</li>
-<li><strong>Extrapolation.</strong> Estimates outside the range of sampled areas (here, about 0.3 to 16 ha) are much less reliable.</li>
 </ul>
 </section>
 <section id="your-turn" class="level1">
@@ -4272,253 +4269,250 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb20-49"><a href="#cb20-49" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-50"><a href="#cb20-50" aria-hidden="true" tabindex="-1"></a>$$S_1 = c\,A_1^{z} \qquad S_2 = c\,A_2^{z}$$</span>
 <span id="cb20-51"><a href="#cb20-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-52"><a href="#cb20-52" aria-hidden="true" tabindex="-1"></a>Dividing the second equation by the first, the constant *c* cancels out:</span>
+<span id="cb20-52"><a href="#cb20-52" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-53"><a href="#cb20-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-54"><a href="#cb20-54" aria-hidden="true" tabindex="-1"></a>$$\frac{S_2}{S_1} = \left(\frac{A_2}{A_1}\right)^{z} \qquad\Longrightarrow\qquad S_2 = \left(\frac{A_2}{A_1}\right)^{z} S_1$$</span>
+<span id="cb20-54"><a href="#cb20-54" aria-hidden="true" tabindex="-1"></a>To estimate the species remaining after habitat loss you only need *z*, the original area and the original richness.</span>
 <span id="cb20-55"><a href="#cb20-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-56"><a href="#cb20-56" aria-hidden="true" tabindex="-1"></a>This is the key result: **to estimate the species remaining after habitat loss you only need *z*, the original area and the original richness.**</span>
+<span id="cb20-56"><a href="#cb20-56" aria-hidden="true" tabindex="-1"></a>**Number of species lost.** If the area *A* is reduced to an area *a*, the number of species lost is the difference between the two points on the curve (@fig-concept):</span>
 <span id="cb20-57"><a href="#cb20-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-58"><a href="#cb20-58" aria-hidden="true" tabindex="-1"></a>**Number of species lost.** If the area *A* is reduced to an area *a*, the number of species lost is the difference between the two points on the curve (@fig-concept):</span>
+<span id="cb20-58"><a href="#cb20-58" aria-hidden="true" tabindex="-1"></a>$$\Delta S = S(A) - S(a) = c\,\left(A^{z} - a^{z}\right)$$</span>
 <span id="cb20-59"><a href="#cb20-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-60"><a href="#cb20-60" aria-hidden="true" tabindex="-1"></a>$$\Delta S = S(A) - S(a) = c\,\left(A^{z} - a^{z}\right)$$</span>
+<span id="cb20-60"><a href="#cb20-60" aria-hidden="true" tabindex="-1"></a>**Proportion of surviving species.** If a fraction *L* of the area is lost (for example, *L* = 0.5 for 50%), the remaining area is $A_2 = (1 - L)A_1$, so</span>
 <span id="cb20-61"><a href="#cb20-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-62"><a href="#cb20-62" aria-hidden="true" tabindex="-1"></a>**Proportion of surviving species.** If a fraction *L* of the area is lost (for example, *L* = 0.5 for 50%), the remaining area is $A_2 = (1 - L)A_1$, so</span>
+<span id="cb20-62"><a href="#cb20-62" aria-hidden="true" tabindex="-1"></a>$$\frac{S_2}{S_1} = (1 - L)^{z}$$</span>
 <span id="cb20-63"><a href="#cb20-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-64"><a href="#cb20-64" aria-hidden="true" tabindex="-1"></a>$$\frac{S_2}{S_1} = (1 - L)^{z}$$</span>
+<span id="cb20-64"><a href="#cb20-64" aria-hidden="true" tabindex="-1"></a>This proportion does not depend on the original area or richness, only on *z* and on how much habitat is lost.</span>
 <span id="cb20-65"><a href="#cb20-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-66"><a href="#cb20-66" aria-hidden="true" tabindex="-1"></a>This proportion does not depend on the original area or richness, only on *z* and on how much habitat is lost.</span>
-<span id="cb20-67"><a href="#cb20-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-68"><a href="#cb20-68" aria-hidden="true" tabindex="-1"></a>| Symbol | Meaning |</span>
-<span id="cb20-69"><a href="#cb20-69" aria-hidden="true" tabindex="-1"></a>|:-------|:--------|</span>
-<span id="cb20-70"><a href="#cb20-70" aria-hidden="true" tabindex="-1"></a>| $S$ | Number of species |</span>
-<span id="cb20-71"><a href="#cb20-71" aria-hidden="true" tabindex="-1"></a>| $A$ | Area |</span>
-<span id="cb20-72"><a href="#cb20-72" aria-hidden="true" tabindex="-1"></a>| $c$ | Constant of the SAR (richness of one unit of area) |</span>
-<span id="cb20-73"><a href="#cb20-73" aria-hidden="true" tabindex="-1"></a>| $z$ | Slope of the SAR on log–log axes |</span>
-<span id="cb20-74"><a href="#cb20-74" aria-hidden="true" tabindex="-1"></a>| $A_1$, $S_1$ | Original area and original richness |</span>
-<span id="cb20-75"><a href="#cb20-75" aria-hidden="true" tabindex="-1"></a>| $A_2$, $S_2$ | Area and richness after habitat loss |</span>
-<span id="cb20-76"><a href="#cb20-76" aria-hidden="true" tabindex="-1"></a>| $\Delta S$ | Number of species lost |</span>
-<span id="cb20-77"><a href="#cb20-77" aria-hidden="true" tabindex="-1"></a>| $L$ | Proportion of area lost |</span>
-<span id="cb20-78"><a href="#cb20-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-79"><a href="#cb20-79" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb20-80"><a href="#cb20-80" aria-hidden="true" tabindex="-1"></a><span class="fu">## Assumptions of this method</span></span>
-<span id="cb20-81"><a href="#cb20-81" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The SAR measured among patches describes how richness changes **within** a patch when it shrinks.</span>
-<span id="cb20-82"><a href="#cb20-82" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Species disappear **immediately** after the habitat is lost (no time lag), so the estimate is the richness once the community has reached a new equilibrium.</span>
-<span id="cb20-83"><a href="#cb20-83" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The same *z* applies at all areas, including the smaller area *a*.</span>
-<span id="cb20-84"><a href="#cb20-84" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Predictions outside the range of the sampled areas are extrapolations and are less reliable.</span>
-<span id="cb20-85"><a href="#cb20-85" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb20-66"><a href="#cb20-66" aria-hidden="true" tabindex="-1"></a>| Symbol | Meaning |</span>
+<span id="cb20-67"><a href="#cb20-67" aria-hidden="true" tabindex="-1"></a>|:-------|:--------|</span>
+<span id="cb20-68"><a href="#cb20-68" aria-hidden="true" tabindex="-1"></a>| $S$ | Number of species |</span>
+<span id="cb20-69"><a href="#cb20-69" aria-hidden="true" tabindex="-1"></a>| $A$ | Area |</span>
+<span id="cb20-70"><a href="#cb20-70" aria-hidden="true" tabindex="-1"></a>| $c$ | Constant of the SAR (richness of one unit of area) |</span>
+<span id="cb20-71"><a href="#cb20-71" aria-hidden="true" tabindex="-1"></a>| $z$ | Slope of the SAR on log–log axes |</span>
+<span id="cb20-72"><a href="#cb20-72" aria-hidden="true" tabindex="-1"></a>| $A_1$, $S_1$ | Original area and original richness |</span>
+<span id="cb20-73"><a href="#cb20-73" aria-hidden="true" tabindex="-1"></a>| $A_2$, $S_2$ | Area and richness after habitat loss |</span>
+<span id="cb20-74"><a href="#cb20-74" aria-hidden="true" tabindex="-1"></a>| $\Delta S$ | Number of species lost |</span>
+<span id="cb20-75"><a href="#cb20-75" aria-hidden="true" tabindex="-1"></a>| $L$ | Proportion of area lost |</span>
+<span id="cb20-76"><a href="#cb20-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-77"><a href="#cb20-77" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb20-78"><a href="#cb20-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## Assumptions of this method</span></span>
+<span id="cb20-79"><a href="#cb20-79" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The SAR measured among patches describes how richness changes **within** a patch when it shrinks.</span>
+<span id="cb20-80"><a href="#cb20-80" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Species disappear **immediately** after the habitat is lost (no time lag), so the estimate is the richness once the community has reached a new equilibrium.</span>
+<span id="cb20-81"><a href="#cb20-81" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The same *z* applies at all areas, including the smaller area *a*.</span>
+<span id="cb20-82"><a href="#cb20-82" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Predictions outside the range of the sampled areas are extrapolations and are less reliable.</span>
+<span id="cb20-83"><a href="#cb20-83" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb20-84"><a href="#cb20-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-85"><a href="#cb20-85" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 1. Load the data</span></span>
 <span id="cb20-86"><a href="#cb20-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-87"><a href="#cb20-87" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 1. Load the data</span></span>
+<span id="cb20-87"><a href="#cb20-87" aria-hidden="true" tabindex="-1"></a>The <span class="in">`sars`</span> package needs a table with the **area in the first column** and the **richness in the second**. We create it from the <span class="in">`birds`</span> data. The value of *z* does not depend on the unit.</span>
 <span id="cb20-88"><a href="#cb20-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-89"><a href="#cb20-89" aria-hidden="true" tabindex="-1"></a>The <span class="in">`sars`</span> package needs a table with the **area in the first column** and the **richness in the second**. We create it from the <span class="in">`birds`</span> data and convert the area from m² to hectares (ha), which is easier to read (1 ha = 10,000 m²). The value of *z* does not depend on the unit.</span>
-<span id="cb20-90"><a href="#cb20-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-93"><a href="#cb20-93" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-94"><a href="#cb20-94" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: load</span></span>
-<span id="cb20-95"><a href="#cb20-95" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages(&quot;sars&quot;)    # once, if needed</span></span>
-<span id="cb20-96"><a href="#cb20-96" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sars)</span>
+<span id="cb20-91"><a href="#cb20-91" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-92"><a href="#cb20-92" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: load</span></span>
+<span id="cb20-93"><a href="#cb20-93" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages(&quot;sars&quot;)    # once, if needed</span></span>
+<span id="cb20-94"><a href="#cb20-94" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sars)</span>
+<span id="cb20-95"><a href="#cb20-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-96"><a href="#cb20-96" aria-hidden="true" tabindex="-1"></a>birds <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;dataset_birds.csv&quot;</span>)</span>
 <span id="cb20-97"><a href="#cb20-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-98"><a href="#cb20-98" aria-hidden="true" tabindex="-1"></a>birds <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;dataset_birds.csv&quot;</span>)</span>
-<span id="cb20-99"><a href="#cb20-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-100"><a href="#cb20-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-101"><a href="#cb20-101" aria-hidden="true" tabindex="-1"></a>species <span class="ot">&lt;-</span> birds[, (<span class="fu">which</span>(<span class="fu">names</span>(birds) <span class="sc">==</span> <span class="st">&quot;Tall&quot;</span>) <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="fu">ncol</span>(birds)]   <span class="co"># abundance matrix (patches x species)</span></span>
-<span id="cb20-102"><a href="#cb20-102" aria-hidden="true" tabindex="-1"></a>birds<span class="sc">$</span>S <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(species <span class="sc">&gt;</span> <span class="dv">0</span>)                                       <span class="co"># species richness per patch</span></span>
-<span id="cb20-103"><a href="#cb20-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-104"><a href="#cb20-104" aria-hidden="true" tabindex="-1"></a><span class="co"># Data for the sars package: column 1 = area, column 2 = richness</span></span>
-<span id="cb20-105"><a href="#cb20-105" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">area =</span> birds<span class="sc">$</span>Area, <span class="at">S =</span> birds<span class="sc">$</span>S)</span>
-<span id="cb20-106"><a href="#cb20-106" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df)</span>
-<span id="cb20-107"><a href="#cb20-107" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-98"><a href="#cb20-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-99"><a href="#cb20-99" aria-hidden="true" tabindex="-1"></a>species <span class="ot">&lt;-</span> birds[, (<span class="fu">which</span>(<span class="fu">names</span>(birds) <span class="sc">==</span> <span class="st">&quot;Tall&quot;</span>) <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="fu">ncol</span>(birds)]   <span class="co"># abundance matrix (patches x species)</span></span>
+<span id="cb20-100"><a href="#cb20-100" aria-hidden="true" tabindex="-1"></a>birds<span class="sc">$</span>S <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(species <span class="sc">&gt;</span> <span class="dv">0</span>)                                       <span class="co"># species richness per patch</span></span>
+<span id="cb20-101"><a href="#cb20-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-102"><a href="#cb20-102" aria-hidden="true" tabindex="-1"></a><span class="co"># Data for the sars package: column 1 = area, column 2 = richness</span></span>
+<span id="cb20-103"><a href="#cb20-103" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">area =</span> birds<span class="sc">$</span>Area, <span class="at">S =</span> birds<span class="sc">$</span>S)</span>
+<span id="cb20-104"><a href="#cb20-104" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df)</span>
+<span id="cb20-105"><a href="#cb20-105" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-106"><a href="#cb20-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-107"><a href="#cb20-107" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 2. Fit the SAR as a power law</span></span>
 <span id="cb20-108"><a href="#cb20-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-109"><a href="#cb20-109" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 2. Fit the SAR as a power law</span></span>
+<span id="cb20-109"><a href="#cb20-109" aria-hidden="true" tabindex="-1"></a><span class="in">`sar_power()`</span> fits $S = c\,A^{z}$ by non-linear least squares.</span>
 <span id="cb20-110"><a href="#cb20-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-111"><a href="#cb20-111" aria-hidden="true" tabindex="-1"></a><span class="in">`sar_power()`</span> fits $S = c\,A^{z}$ by non-linear least squares.</span>
-<span id="cb20-112"><a href="#cb20-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-115"><a href="#cb20-115" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-116"><a href="#cb20-116" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fit</span></span>
-<span id="cb20-117"><a href="#cb20-117" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">sar_power</span>(df)</span>
-<span id="cb20-118"><a href="#cb20-118" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span>
-<span id="cb20-119"><a href="#cb20-119" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb20-120"><a href="#cb20-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-123"><a href="#cb20-123" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-124"><a href="#cb20-124" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-sar</span></span>
-<span id="cb20-125"><a href="#cb20-125" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Species–area relationship of the grassland patches, fitted with a power law.&quot;</span></span>
-<span id="cb20-126"><a href="#cb20-126" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
-<span id="cb20-127"><a href="#cb20-127" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">ModTitle =</span> <span class="st">&quot;SAR&quot;</span>)</span>
-<span id="cb20-128"><a href="#cb20-128" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-113"><a href="#cb20-113" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-114"><a href="#cb20-114" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fit</span></span>
+<span id="cb20-115"><a href="#cb20-115" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">sar_power</span>(df)</span>
+<span id="cb20-116"><a href="#cb20-116" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span>
+<span id="cb20-117"><a href="#cb20-117" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-118"><a href="#cb20-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-121"><a href="#cb20-121" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-122"><a href="#cb20-122" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-sar</span></span>
+<span id="cb20-123"><a href="#cb20-123" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Species–area relationship of the grassland patches, fitted with a power law.&quot;</span></span>
+<span id="cb20-124"><a href="#cb20-124" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb20-125"><a href="#cb20-125" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">ModTitle =</span> <span class="st">&quot;SAR&quot;</span>)</span>
+<span id="cb20-126"><a href="#cb20-126" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-127"><a href="#cb20-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-128"><a href="#cb20-128" aria-hidden="true" tabindex="-1"></a>We store the two parameters and the confidence interval of *z*, because we will use them in the next steps.</span>
 <span id="cb20-129"><a href="#cb20-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-130"><a href="#cb20-130" aria-hidden="true" tabindex="-1"></a>We store the two parameters and the confidence interval of *z*, because we will use them in the next steps.</span>
-<span id="cb20-131"><a href="#cb20-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-134"><a href="#cb20-134" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-135"><a href="#cb20-135" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: pars</span></span>
-<span id="cb20-136"><a href="#cb20-136" aria-hidden="true" tabindex="-1"></a>c_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>par[[<span class="st">&quot;c&quot;</span>]]                                  <span class="co"># constant c</span></span>
-<span id="cb20-137"><a href="#cb20-137" aria-hidden="true" tabindex="-1"></a>z_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>par[[<span class="st">&quot;z&quot;</span>]]                                  <span class="co"># slope z</span></span>
-<span id="cb20-138"><a href="#cb20-138" aria-hidden="true" tabindex="-1"></a>z_ci  <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit)<span class="sc">$</span>Parameters[<span class="st">&quot;z&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;2.5%&quot;</span>, <span class="st">&quot;97.5%&quot;</span>)]   <span class="co"># 95% confidence interval of z</span></span>
-<span id="cb20-139"><a href="#cb20-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-140"><a href="#cb20-140" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">c =</span> c_hat, <span class="at">z =</span> z_hat, <span class="at">z_low =</span> z_ci[[<span class="dv">1</span>]], <span class="at">z_high =</span> z_ci[[<span class="dv">2</span>]]), <span class="dv">3</span>)</span>
-<span id="cb20-141"><a href="#cb20-141" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-132"><a href="#cb20-132" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-133"><a href="#cb20-133" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: pars</span></span>
+<span id="cb20-134"><a href="#cb20-134" aria-hidden="true" tabindex="-1"></a>c_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>par[[<span class="st">&quot;c&quot;</span>]]                                  <span class="co"># constant c</span></span>
+<span id="cb20-135"><a href="#cb20-135" aria-hidden="true" tabindex="-1"></a>z_hat <span class="ot">&lt;-</span> fit<span class="sc">$</span>par[[<span class="st">&quot;z&quot;</span>]]                                  <span class="co"># slope z</span></span>
+<span id="cb20-136"><a href="#cb20-136" aria-hidden="true" tabindex="-1"></a>z_ci  <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit)<span class="sc">$</span>Parameters[<span class="st">&quot;z&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;2.5%&quot;</span>, <span class="st">&quot;97.5%&quot;</span>)]   <span class="co"># 95% confidence interval of z</span></span>
+<span id="cb20-137"><a href="#cb20-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-138"><a href="#cb20-138" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">c =</span> c_hat, <span class="at">z =</span> z_hat, <span class="at">z_low =</span> z_ci[[<span class="dv">1</span>]], <span class="at">z_high =</span> z_ci[[<span class="dv">2</span>]]), <span class="dv">3</span>)</span>
+<span id="cb20-139"><a href="#cb20-139" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-140"><a href="#cb20-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-141"><a href="#cb20-141" aria-hidden="true" tabindex="-1"></a>The fitted relationship is $S = <span class="in">`r round(c_hat, 1)`</span>\,A^{<span class="in">`r round(z_hat, 2)`</span>}$ (area in m^2), with *z* = <span class="in">`r round(z_hat, 2)`</span> (95% confidence interval <span class="in">`r round(z_ci[[1]], 2)`</span>–<span class="in">`r round(z_ci[[2]], 2)`</span>).</span>
 <span id="cb20-142"><a href="#cb20-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-143"><a href="#cb20-143" aria-hidden="true" tabindex="-1"></a>The fitted relationship is $S = <span class="in">`r round(c_hat, 1)`</span>\,A^{<span class="in">`r round(z_hat, 2)`</span>}$ (area in ha), with *z* = <span class="in">`r round(z_hat, 2)`</span> (95% confidence interval <span class="in">`r round(z_ci[[1]], 2)`</span>–<span class="in">`r round(z_ci[[2]], 2)`</span>).</span>
+<span id="cb20-143"><a href="#cb20-143" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 3. Predict richness for larger areas</span></span>
 <span id="cb20-144"><a href="#cb20-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-145"><a href="#cb20-145" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 3. Predict richness for larger areas</span></span>
+<span id="cb20-145"><a href="#cb20-145" aria-hidden="true" tabindex="-1"></a><span class="in">`sar_pred()`</span> uses the fitted model to predict the richness of any area.</span>
 <span id="cb20-146"><a href="#cb20-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-147"><a href="#cb20-147" aria-hidden="true" tabindex="-1"></a><span class="in">`sar_pred()`</span> uses the fitted model to predict the richness of any area.</span>
-<span id="cb20-148"><a href="#cb20-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-151"><a href="#cb20-151" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-152"><a href="#cb20-152" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: pred</span></span>
-<span id="cb20-153"><a href="#cb20-153" aria-hidden="true" tabindex="-1"></a>pred <span class="ot">&lt;-</span> <span class="fu">sar_pred</span>(fit, <span class="at">area =</span> <span class="fu">c</span>(<span class="dv">200000</span>, <span class="dv">300000</span>, <span class="dv">500000</span>))              <span class="co"># areas</span></span>
-<span id="cb20-154"><a href="#cb20-154" aria-hidden="true" tabindex="-1"></a>pred</span>
-<span id="cb20-155"><a href="#cb20-155" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-149"><a href="#cb20-149" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-150"><a href="#cb20-150" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: pred</span></span>
+<span id="cb20-151"><a href="#cb20-151" aria-hidden="true" tabindex="-1"></a>pred <span class="ot">&lt;-</span> <span class="fu">sar_pred</span>(fit, <span class="at">area =</span> <span class="fu">c</span>(<span class="dv">200000</span>, <span class="dv">300000</span>, <span class="dv">500000</span>))              <span class="co"># areas</span></span>
+<span id="cb20-152"><a href="#cb20-152" aria-hidden="true" tabindex="-1"></a>pred</span>
+<span id="cb20-153"><a href="#cb20-153" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-154"><a href="#cb20-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-155"><a href="#cb20-155" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-156"><a href="#cb20-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-157"><a href="#cb20-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-157"><a href="#cb20-157" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 4. Estimate richness after habitat loss</span></span>
 <span id="cb20-158"><a href="#cb20-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-159"><a href="#cb20-159" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 4. Estimate richness after habitat loss</span></span>
+<span id="cb20-159"><a href="#cb20-159" aria-hidden="true" tabindex="-1"></a>First, write the equation $S_2 = (A_2/A_1)^{z}\,S_1$ as a function:</span>
 <span id="cb20-160"><a href="#cb20-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-161"><a href="#cb20-161" aria-hidden="true" tabindex="-1"></a>First, write the equation $S_2 = (A_2/A_1)^{z}\,S_1$ as a function:</span>
-<span id="cb20-162"><a href="#cb20-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-165"><a href="#cb20-165" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-166"><a href="#cb20-166" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fun</span></span>
-<span id="cb20-167"><a href="#cb20-167" aria-hidden="true" tabindex="-1"></a><span class="co"># Richness after habitat loss</span></span>
-<span id="cb20-168"><a href="#cb20-168" aria-hidden="true" tabindex="-1"></a><span class="co"># A1 = original area, A2 = area after habitat loss, S1 = original richness, z = SAR slope</span></span>
-<span id="cb20-169"><a href="#cb20-169" aria-hidden="true" tabindex="-1"></a>S_after_loss <span class="ot">&lt;-</span> <span class="cf">function</span>(A1, A2, S1, z) {</span>
-<span id="cb20-170"><a href="#cb20-170" aria-hidden="true" tabindex="-1"></a>  S2 <span class="ot">&lt;-</span> ((A2 <span class="sc">/</span> A1)<span class="sc">^</span>z) <span class="sc">*</span> S1</span>
-<span id="cb20-171"><a href="#cb20-171" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(S2)</span>
-<span id="cb20-172"><a href="#cb20-172" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-173"><a href="#cb20-173" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-163"><a href="#cb20-163" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-164"><a href="#cb20-164" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fun</span></span>
+<span id="cb20-165"><a href="#cb20-165" aria-hidden="true" tabindex="-1"></a><span class="co"># Richness after habitat loss</span></span>
+<span id="cb20-166"><a href="#cb20-166" aria-hidden="true" tabindex="-1"></a><span class="co"># A1 = original area, A2 = area after habitat loss, S1 = original richness, z = SAR slope</span></span>
+<span id="cb20-167"><a href="#cb20-167" aria-hidden="true" tabindex="-1"></a>S_after_loss <span class="ot">&lt;-</span> <span class="cf">function</span>(A1, A2, S1, z) {</span>
+<span id="cb20-168"><a href="#cb20-168" aria-hidden="true" tabindex="-1"></a>  S2 <span class="ot">&lt;-</span> ((A2 <span class="sc">/</span> A1)<span class="sc">^</span>z) <span class="sc">*</span> S1</span>
+<span id="cb20-169"><a href="#cb20-169" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(S2)</span>
+<span id="cb20-170"><a href="#cb20-170" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb20-171"><a href="#cb20-171" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-172"><a href="#cb20-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-173"><a href="#cb20-173" aria-hidden="true" tabindex="-1"></a>Next, choose the habitat that will lose area. Here we use the **largest patch** of the dataset, but you can choose any patch.</span>
 <span id="cb20-174"><a href="#cb20-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-175"><a href="#cb20-175" aria-hidden="true" tabindex="-1"></a>Next, choose the habitat that will lose area. Here we use the **largest patch** of the dataset, but you can choose any patch.</span>
-<span id="cb20-176"><a href="#cb20-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-179"><a href="#cb20-179" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-180"><a href="#cb20-180" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: focal</span></span>
-<span id="cb20-181"><a href="#cb20-181" aria-hidden="true" tabindex="-1"></a>focal <span class="ot">&lt;-</span> <span class="fu">which.max</span>(df<span class="sc">$</span>area)          <span class="co"># position of the largest patch</span></span>
-<span id="cb20-182"><a href="#cb20-182" aria-hidden="true" tabindex="-1"></a>A1 <span class="ot">&lt;-</span> df<span class="sc">$</span>area[focal]                 <span class="co"># original area</span></span>
-<span id="cb20-183"><a href="#cb20-183" aria-hidden="true" tabindex="-1"></a>S1 <span class="ot">&lt;-</span> df<span class="sc">$</span>S[focal]                    <span class="co"># original richness</span></span>
-<span id="cb20-184"><a href="#cb20-184" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">patch =</span> birds<span class="sc">$</span>Patch[focal], <span class="at">area_ha =</span> <span class="fu">round</span>(A1, <span class="dv">2</span>), <span class="at">richness =</span> S1)</span>
-<span id="cb20-185"><a href="#cb20-185" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-177"><a href="#cb20-177" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-178"><a href="#cb20-178" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: focal</span></span>
+<span id="cb20-179"><a href="#cb20-179" aria-hidden="true" tabindex="-1"></a>focal <span class="ot">&lt;-</span> <span class="fu">which.max</span>(df<span class="sc">$</span>area)          <span class="co"># position of the largest patch</span></span>
+<span id="cb20-180"><a href="#cb20-180" aria-hidden="true" tabindex="-1"></a>A1 <span class="ot">&lt;-</span> df<span class="sc">$</span>area[focal]                 <span class="co"># original area</span></span>
+<span id="cb20-181"><a href="#cb20-181" aria-hidden="true" tabindex="-1"></a>S1 <span class="ot">&lt;-</span> df<span class="sc">$</span>S[focal]                    <span class="co"># original richness</span></span>
+<span id="cb20-182"><a href="#cb20-182" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">patch =</span> birds<span class="sc">$</span>Patch[focal], <span class="at">area_m2 =</span> <span class="fu">round</span>(A1, <span class="dv">2</span>), <span class="at">richness =</span> S1)</span>
+<span id="cb20-183"><a href="#cb20-183" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-184"><a href="#cb20-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-185"><a href="#cb20-185" aria-hidden="true" tabindex="-1"></a>How many species would be left if this patch were reduced to 3 m^2?</span>
 <span id="cb20-186"><a href="#cb20-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-187"><a href="#cb20-187" aria-hidden="true" tabindex="-1"></a>How many species would be left if this patch were reduced to 3 m^2?</span>
-<span id="cb20-188"><a href="#cb20-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-191"><a href="#cb20-191" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-192"><a href="#cb20-192" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: example</span></span>
-<span id="cb20-193"><a href="#cb20-193" aria-hidden="true" tabindex="-1"></a>A2 <span class="ot">&lt;-</span> <span class="dv">3</span>                                      <span class="co"># area after habitat loss</span></span>
-<span id="cb20-194"><a href="#cb20-194" aria-hidden="true" tabindex="-1"></a>S2 <span class="ot">&lt;-</span> <span class="fu">S_after_loss</span>(A1, A2, S1, z_hat)</span>
-<span id="cb20-195"><a href="#cb20-195" aria-hidden="true" tabindex="-1"></a>S2</span>
-<span id="cb20-196"><a href="#cb20-196" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-189"><a href="#cb20-189" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-190"><a href="#cb20-190" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: example</span></span>
+<span id="cb20-191"><a href="#cb20-191" aria-hidden="true" tabindex="-1"></a>A2 <span class="ot">&lt;-</span> <span class="dv">3</span>                                      <span class="co"># area after habitat loss</span></span>
+<span id="cb20-192"><a href="#cb20-192" aria-hidden="true" tabindex="-1"></a>S2 <span class="ot">&lt;-</span> <span class="fu">S_after_loss</span>(A1, A2, S1, z_hat)</span>
+<span id="cb20-193"><a href="#cb20-193" aria-hidden="true" tabindex="-1"></a>S2</span>
+<span id="cb20-194"><a href="#cb20-194" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-195"><a href="#cb20-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-196"><a href="#cb20-196" aria-hidden="true" tabindex="-1"></a>The patch of <span class="in">`r round(A1, 1)`</span> m^2 has <span class="in">`r S1`</span> species. If it is reduced to <span class="in">`r A2`</span> m^2, we expect about **`r round(S2)` species**, which is a loss of <span class="in">`r round(S1 - S2)`</span> species (<span class="in">`r round(100 * (S1 - S2) / S1)`</span>%).</span>
 <span id="cb20-197"><a href="#cb20-197" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-198"><a href="#cb20-198" aria-hidden="true" tabindex="-1"></a>The patch of <span class="in">`r round(A1, 1)`</span> m^2 has <span class="in">`r S1`</span> species. If it is reduced to <span class="in">`r A2`</span> m^2, we expect about **`r round(S2)` species**, which is a loss of <span class="in">`r round(S1 - S2)`</span> species (<span class="in">`r round(100 * (S1 - S2) / S1)`</span>%).</span>
+<span id="cb20-198"><a href="#cb20-198" aria-hidden="true" tabindex="-1"></a>Now do the same for losses from 10% to 90% of the area:</span>
 <span id="cb20-199"><a href="#cb20-199" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-200"><a href="#cb20-200" aria-hidden="true" tabindex="-1"></a>Now do the same for losses from 10% to 90% of the area:</span>
-<span id="cb20-201"><a href="#cb20-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-204"><a href="#cb20-204" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-205"><a href="#cb20-205" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-loss</span></span>
-<span id="cb20-206"><a href="#cb20-206" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Estimated richness of the largest patch after losing 10% to 90% of its area.&quot;</span></span>
-<span id="cb20-207"><a href="#cb20-207" aria-hidden="true" tabindex="-1"></a>loss  <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">90</span>, <span class="at">by =</span> <span class="dv">10</span>)                <span class="co"># percentage of area lost</span></span>
-<span id="cb20-208"><a href="#cb20-208" aria-hidden="true" tabindex="-1"></a>A2    <span class="ot">&lt;-</span> A1 <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> loss <span class="sc">/</span> <span class="dv">100</span>)               <span class="co"># area remaining (ha)</span></span>
-<span id="cb20-209"><a href="#cb20-209" aria-hidden="true" tabindex="-1"></a>S2    <span class="ot">&lt;-</span> <span class="fu">S_after_loss</span>(A1, A2, S1, z_hat)     <span class="co"># richness remaining</span></span>
-<span id="cb20-210"><a href="#cb20-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-211"><a href="#cb20-211" aria-hidden="true" tabindex="-1"></a>tab_loss <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="st">&quot;Area lost (%)&quot;</span>        <span class="ot">=</span> loss,</span>
-<span id="cb20-212"><a href="#cb20-212" aria-hidden="true" tabindex="-1"></a>                       <span class="st">&quot;Area remaining&quot;</span>  <span class="ot">=</span> <span class="fu">round</span>(A2, <span class="dv">2</span>),</span>
-<span id="cb20-213"><a href="#cb20-213" aria-hidden="true" tabindex="-1"></a>                       <span class="st">&quot;Species remaining&quot;</span>    <span class="ot">=</span> <span class="fu">round</span>(S2, <span class="dv">1</span>),</span>
-<span id="cb20-214"><a href="#cb20-214" aria-hidden="true" tabindex="-1"></a>                       <span class="st">&quot;Species lost&quot;</span>         <span class="ot">=</span> <span class="fu">round</span>(S1 <span class="sc">-</span> S2, <span class="dv">1</span>),</span>
-<span id="cb20-215"><a href="#cb20-215" aria-hidden="true" tabindex="-1"></a>                       <span class="st">&quot;Species lost (%)&quot;</span>     <span class="ot">=</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (S1 <span class="sc">-</span> S2) <span class="sc">/</span> S1, <span class="dv">1</span>),</span>
-<span id="cb20-216"><a href="#cb20-216" aria-hidden="true" tabindex="-1"></a>                       <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb20-217"><a href="#cb20-217" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tab_loss)</span>
-<span id="cb20-218"><a href="#cb20-218" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-202"><a href="#cb20-202" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-203"><a href="#cb20-203" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-loss</span></span>
+<span id="cb20-204"><a href="#cb20-204" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Estimated richness of the largest patch after losing 10% to 90% of its area.&quot;</span></span>
+<span id="cb20-205"><a href="#cb20-205" aria-hidden="true" tabindex="-1"></a>loss  <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">90</span>, <span class="at">by =</span> <span class="dv">10</span>)                <span class="co"># percentage of area lost</span></span>
+<span id="cb20-206"><a href="#cb20-206" aria-hidden="true" tabindex="-1"></a>A2    <span class="ot">&lt;-</span> A1 <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> loss <span class="sc">/</span> <span class="dv">100</span>)               <span class="co"># area remaining</span></span>
+<span id="cb20-207"><a href="#cb20-207" aria-hidden="true" tabindex="-1"></a>S2    <span class="ot">&lt;-</span> <span class="fu">S_after_loss</span>(A1, A2, S1, z_hat)     <span class="co"># richness remaining</span></span>
+<span id="cb20-208"><a href="#cb20-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-209"><a href="#cb20-209" aria-hidden="true" tabindex="-1"></a>tab_loss <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="st">&quot;Area lost (%)&quot;</span>        <span class="ot">=</span> loss,</span>
+<span id="cb20-210"><a href="#cb20-210" aria-hidden="true" tabindex="-1"></a>                       <span class="st">&quot;Area remaining&quot;</span>  <span class="ot">=</span> <span class="fu">round</span>(A2, <span class="dv">2</span>),</span>
+<span id="cb20-211"><a href="#cb20-211" aria-hidden="true" tabindex="-1"></a>                       <span class="st">&quot;Species remaining&quot;</span>    <span class="ot">=</span> <span class="fu">round</span>(S2, <span class="dv">1</span>),</span>
+<span id="cb20-212"><a href="#cb20-212" aria-hidden="true" tabindex="-1"></a>                       <span class="st">&quot;Species lost&quot;</span>         <span class="ot">=</span> <span class="fu">round</span>(S1 <span class="sc">-</span> S2, <span class="dv">1</span>),</span>
+<span id="cb20-213"><a href="#cb20-213" aria-hidden="true" tabindex="-1"></a>                       <span class="st">&quot;Species lost (%)&quot;</span>     <span class="ot">=</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (S1 <span class="sc">-</span> S2) <span class="sc">/</span> S1, <span class="dv">1</span>),</span>
+<span id="cb20-214"><a href="#cb20-214" aria-hidden="true" tabindex="-1"></a>                       <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb20-215"><a href="#cb20-215" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tab_loss)</span>
+<span id="cb20-216"><a href="#cb20-216" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-217"><a href="#cb20-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-218"><a href="#cb20-218" aria-hidden="true" tabindex="-1"></a>@fig-concept shows what this calculation means on the SAR curve, using the largest patch (*A*) and a loss of 50% of its area (*a* is the area that is left). The vertical distance between the two horizontal dashed lines is the number of species lost, $\Delta S$.</span>
 <span id="cb20-219"><a href="#cb20-219" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-220"><a href="#cb20-220" aria-hidden="true" tabindex="-1"></a>@fig-concept shows what this calculation means on the SAR curve, using the largest patch (*A*) and a loss of 50% of its area (*a* is the area that is left). The vertical distance between the two horizontal dashed lines is the number of species lost, $\Delta S$.</span>
-<span id="cb20-221"><a href="#cb20-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-224"><a href="#cb20-224" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-225"><a href="#cb20-225" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-concept</span></span>
-<span id="cb20-226"><a href="#cb20-226" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Species lost when the area is reduced from A to a. The curve is the SAR fitted to the bird data; the vertical distance ΔS is the number of species lost.&quot;</span></span>
-<span id="cb20-227"><a href="#cb20-227" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 9</span></span>
-<span id="cb20-228"><a href="#cb20-228" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5</span></span>
-<span id="cb20-229"><a href="#cb20-229" aria-hidden="true" tabindex="-1"></a>a  <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> A1                                       <span class="co"># remaining area (50% loss)</span></span>
-<span id="cb20-230"><a href="#cb20-230" aria-hidden="true" tabindex="-1"></a>Sf <span class="ot">&lt;-</span> <span class="cf">function</span>(x) c_hat <span class="sc">*</span> x<span class="sc">^</span>z_hat                    <span class="co"># fitted SAR: S = c * A^z</span></span>
-<span id="cb20-231"><a href="#cb20-231" aria-hidden="true" tabindex="-1"></a>xs <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, A1 <span class="sc">*</span> <span class="fl">1.2</span>, <span class="at">length.out =</span> <span class="dv">300</span>)</span>
-<span id="cb20-232"><a href="#cb20-232" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-233"><a href="#cb20-233" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb20-234"><a href="#cb20-234" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NA</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.22</span> <span class="sc">*</span> A1, A1 <span class="sc">*</span> <span class="fl">1.75</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.27</span> <span class="sc">*</span> <span class="fu">Sf</span>(A1), <span class="fu">Sf</span>(A1) <span class="sc">*</span> <span class="fl">1.25</span>),</span>
-<span id="cb20-235"><a href="#cb20-235" aria-hidden="true" tabindex="-1"></a>     <span class="at">axes =</span> <span class="cn">FALSE</span>, <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>)</span>
-<span id="cb20-236"><a href="#cb20-236" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(xs, <span class="fu">Sf</span>(xs), <span class="at">lwd =</span> <span class="dv">4</span>)                                                   <span class="co"># SAR curve</span></span>
-<span id="cb20-237"><a href="#cb20-237" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(<span class="dv">0</span>, <span class="dv">0</span>, A1 <span class="sc">*</span> <span class="fl">1.22</span>, <span class="dv">0</span>); <span class="fu">segments</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fu">Sf</span>(A1) <span class="sc">*</span> <span class="fl">1.12</span>)              <span class="co"># axes</span></span>
-<span id="cb20-238"><a href="#cb20-238" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(a, <span class="dv">0</span>, a, <span class="fu">Sf</span>(a), <span class="at">lty =</span> <span class="dv">2</span>); <span class="fu">segments</span>(A1, <span class="dv">0</span>, A1, <span class="fu">Sf</span>(A1), <span class="at">lty =</span> <span class="dv">2</span>)     <span class="co"># dashed guides</span></span>
-<span id="cb20-239"><a href="#cb20-239" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(<span class="dv">0</span>, <span class="fu">Sf</span>(a), a, <span class="fu">Sf</span>(a), <span class="at">lty =</span> <span class="dv">2</span>); <span class="fu">segments</span>(<span class="dv">0</span>, <span class="fu">Sf</span>(A1), A1, <span class="fu">Sf</span>(A1), <span class="at">lty =</span> <span class="dv">2</span>)</span>
-<span id="cb20-240"><a href="#cb20-240" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-241"><a href="#cb20-241" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="sc">-</span><span class="fl">0.01</span> <span class="sc">*</span> A1, <span class="fu">Sf</span>(A1), <span class="st">&quot;S(A)&quot;</span>, <span class="at">pos =</span> <span class="dv">2</span>); <span class="fu">text</span>(<span class="sc">-</span><span class="fl">0.01</span> <span class="sc">*</span> A1, <span class="fu">Sf</span>(a), <span class="st">&quot;S(a)&quot;</span>, <span class="at">pos =</span> <span class="dv">2</span>)</span>
-<span id="cb20-242"><a href="#cb20-242" aria-hidden="true" tabindex="-1"></a><span class="fu">arrows</span>(<span class="sc">-</span><span class="fl">0.14</span> <span class="sc">*</span> A1, <span class="fu">Sf</span>(a), <span class="sc">-</span><span class="fl">0.14</span> <span class="sc">*</span> A1, <span class="fu">Sf</span>(A1), <span class="at">code =</span> <span class="dv">3</span>, <span class="at">length =</span> <span class="fl">0.08</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>)</span>
-<span id="cb20-243"><a href="#cb20-243" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="sc">-</span><span class="fl">0.17</span> <span class="sc">*</span> A1, (<span class="fu">Sf</span>(a) <span class="sc">+</span> <span class="fu">Sf</span>(A1)) <span class="sc">/</span> <span class="dv">2</span>, <span class="fu">expression</span>(Delta <span class="sc">*</span> S), <span class="at">cex =</span> <span class="fl">1.3</span>)    <span class="co"># species lost</span></span>
-<span id="cb20-244"><a href="#cb20-244" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-245"><a href="#cb20-245" aria-hidden="true" tabindex="-1"></a>y0 <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.06</span> <span class="sc">*</span> <span class="fu">Sf</span>(A1)</span>
-<span id="cb20-246"><a href="#cb20-246" aria-hidden="true" tabindex="-1"></a><span class="fu">arrows</span>(<span class="dv">0</span>, y0, a, y0, <span class="at">code =</span> <span class="dv">3</span>, <span class="at">length =</span> <span class="fl">0.08</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>)                    <span class="co"># area left</span></span>
-<span id="cb20-247"><a href="#cb20-247" aria-hidden="true" tabindex="-1"></a><span class="fu">arrows</span>(a, y0, A1, y0, <span class="at">code =</span> <span class="dv">3</span>, <span class="at">length =</span> <span class="fl">0.08</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>)                   <span class="co"># area lost</span></span>
-<span id="cb20-248"><a href="#cb20-248" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(a <span class="sc">/</span> <span class="dv">2</span>, y0 <span class="sc">*</span> <span class="fl">2.1</span>, <span class="st">&quot;a  (area left)&quot;</span>, <span class="at">cex =</span> <span class="fl">1.1</span>)</span>
-<span id="cb20-249"><a href="#cb20-249" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>((a <span class="sc">+</span> A1) <span class="sc">/</span> <span class="dv">2</span>, y0 <span class="sc">*</span> <span class="fl">2.1</span>, <span class="st">&quot;A - a  (area lost)&quot;</span>, <span class="at">cex =</span> <span class="fl">1.1</span>)</span>
-<span id="cb20-250"><a href="#cb20-250" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(A1 <span class="sc">*</span> <span class="fl">0.5</span>, <span class="sc">-</span><span class="fl">0.23</span> <span class="sc">*</span> <span class="fu">Sf</span>(A1), <span class="st">&quot;Habitat area&quot;</span>, <span class="at">cex =</span> <span class="fl">1.2</span>)</span>
-<span id="cb20-251"><a href="#cb20-251" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="sc">-</span><span class="fl">0.22</span> <span class="sc">*</span> A1, <span class="fu">Sf</span>(A1) <span class="sc">*</span> <span class="fl">1.2</span>, <span class="st">&quot;Number of species (S)&quot;</span>, <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">cex =</span> <span class="fl">1.1</span>)</span>
-<span id="cb20-252"><a href="#cb20-252" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-253"><a href="#cb20-253" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(A1 <span class="sc">*</span> <span class="fl">1.3</span>, <span class="fu">Sf</span>(A1) <span class="sc">*</span> <span class="fl">0.75</span>, <span class="fu">expression</span>(<span class="fu">S</span>(A) <span class="sc">==</span> c <span class="sc">*</span> A<span class="sc">^</span>z), <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">cex =</span> <span class="fl">1.4</span>)</span>
-<span id="cb20-254"><a href="#cb20-254" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(A1 <span class="sc">*</span> <span class="fl">1.3</span>, <span class="fu">Sf</span>(A1) <span class="sc">*</span> <span class="fl">0.58</span>, <span class="fu">expression</span>(Delta <span class="sc">*</span> S <span class="sc">==</span> <span class="fu">S</span>(A) <span class="sc">-</span> <span class="fu">S</span>(a)), <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">cex =</span> <span class="fl">1.2</span>)</span>
-<span id="cb20-255"><a href="#cb20-255" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(A1 <span class="sc">*</span> <span class="fl">1.3</span>, <span class="fu">Sf</span>(A1) <span class="sc">*</span> <span class="fl">0.46</span>, <span class="fu">expression</span>(Delta <span class="sc">*</span> S <span class="sc">==</span> c <span class="sc">*</span> (A<span class="sc">^</span>z <span class="sc">-</span> a<span class="sc">^</span>z)), <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">cex =</span> <span class="fl">1.2</span>)</span>
-<span id="cb20-256"><a href="#cb20-256" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-222"><a href="#cb20-222" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-223"><a href="#cb20-223" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-concept</span></span>
+<span id="cb20-224"><a href="#cb20-224" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Species lost when the area is reduced from A to a. The curve is the SAR fitted to the bird data; the vertical distance ΔS is the number of species lost.&quot;</span></span>
+<span id="cb20-225"><a href="#cb20-225" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 9</span></span>
+<span id="cb20-226"><a href="#cb20-226" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5</span></span>
+<span id="cb20-227"><a href="#cb20-227" aria-hidden="true" tabindex="-1"></a>a  <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> A1                                       <span class="co"># remaining area (50% loss)</span></span>
+<span id="cb20-228"><a href="#cb20-228" aria-hidden="true" tabindex="-1"></a>Sf <span class="ot">&lt;-</span> <span class="cf">function</span>(x) c_hat <span class="sc">*</span> x<span class="sc">^</span>z_hat                    <span class="co"># fitted SAR: S = c * A^z</span></span>
+<span id="cb20-229"><a href="#cb20-229" aria-hidden="true" tabindex="-1"></a>xs <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, A1 <span class="sc">*</span> <span class="fl">1.2</span>, <span class="at">length.out =</span> <span class="dv">300</span>)</span>
+<span id="cb20-230"><a href="#cb20-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-231"><a href="#cb20-231" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb20-232"><a href="#cb20-232" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NA</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.22</span> <span class="sc">*</span> A1, A1 <span class="sc">*</span> <span class="fl">1.75</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.27</span> <span class="sc">*</span> <span class="fu">Sf</span>(A1), <span class="fu">Sf</span>(A1) <span class="sc">*</span> <span class="fl">1.25</span>),</span>
+<span id="cb20-233"><a href="#cb20-233" aria-hidden="true" tabindex="-1"></a>     <span class="at">axes =</span> <span class="cn">FALSE</span>, <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb20-234"><a href="#cb20-234" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(xs, <span class="fu">Sf</span>(xs), <span class="at">lwd =</span> <span class="dv">4</span>)                                                   <span class="co"># SAR curve</span></span>
+<span id="cb20-235"><a href="#cb20-235" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(<span class="dv">0</span>, <span class="dv">0</span>, A1 <span class="sc">*</span> <span class="fl">1.22</span>, <span class="dv">0</span>); <span class="fu">segments</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fu">Sf</span>(A1) <span class="sc">*</span> <span class="fl">1.12</span>)              <span class="co"># axes</span></span>
+<span id="cb20-236"><a href="#cb20-236" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(a, <span class="dv">0</span>, a, <span class="fu">Sf</span>(a), <span class="at">lty =</span> <span class="dv">2</span>); <span class="fu">segments</span>(A1, <span class="dv">0</span>, A1, <span class="fu">Sf</span>(A1), <span class="at">lty =</span> <span class="dv">2</span>)     <span class="co"># dashed guides</span></span>
+<span id="cb20-237"><a href="#cb20-237" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(<span class="dv">0</span>, <span class="fu">Sf</span>(a), a, <span class="fu">Sf</span>(a), <span class="at">lty =</span> <span class="dv">2</span>); <span class="fu">segments</span>(<span class="dv">0</span>, <span class="fu">Sf</span>(A1), A1, <span class="fu">Sf</span>(A1), <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb20-238"><a href="#cb20-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-239"><a href="#cb20-239" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="sc">-</span><span class="fl">0.01</span> <span class="sc">*</span> A1, <span class="fu">Sf</span>(A1), <span class="st">&quot;S(A)&quot;</span>, <span class="at">pos =</span> <span class="dv">2</span>); <span class="fu">text</span>(<span class="sc">-</span><span class="fl">0.01</span> <span class="sc">*</span> A1, <span class="fu">Sf</span>(a), <span class="st">&quot;S(a)&quot;</span>, <span class="at">pos =</span> <span class="dv">2</span>)</span>
+<span id="cb20-240"><a href="#cb20-240" aria-hidden="true" tabindex="-1"></a><span class="fu">arrows</span>(<span class="sc">-</span><span class="fl">0.14</span> <span class="sc">*</span> A1, <span class="fu">Sf</span>(a), <span class="sc">-</span><span class="fl">0.14</span> <span class="sc">*</span> A1, <span class="fu">Sf</span>(A1), <span class="at">code =</span> <span class="dv">3</span>, <span class="at">length =</span> <span class="fl">0.08</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>)</span>
+<span id="cb20-241"><a href="#cb20-241" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="sc">-</span><span class="fl">0.17</span> <span class="sc">*</span> A1, (<span class="fu">Sf</span>(a) <span class="sc">+</span> <span class="fu">Sf</span>(A1)) <span class="sc">/</span> <span class="dv">2</span>, <span class="fu">expression</span>(Delta <span class="sc">*</span> S), <span class="at">cex =</span> <span class="fl">1.3</span>)    <span class="co"># species lost</span></span>
+<span id="cb20-242"><a href="#cb20-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-243"><a href="#cb20-243" aria-hidden="true" tabindex="-1"></a>y0 <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.06</span> <span class="sc">*</span> <span class="fu">Sf</span>(A1)</span>
+<span id="cb20-244"><a href="#cb20-244" aria-hidden="true" tabindex="-1"></a><span class="fu">arrows</span>(<span class="dv">0</span>, y0, a, y0, <span class="at">code =</span> <span class="dv">3</span>, <span class="at">length =</span> <span class="fl">0.08</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>)                    <span class="co"># area left</span></span>
+<span id="cb20-245"><a href="#cb20-245" aria-hidden="true" tabindex="-1"></a><span class="fu">arrows</span>(a, y0, A1, y0, <span class="at">code =</span> <span class="dv">3</span>, <span class="at">length =</span> <span class="fl">0.08</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>)                   <span class="co"># area lost</span></span>
+<span id="cb20-246"><a href="#cb20-246" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(a <span class="sc">/</span> <span class="dv">2</span>, y0 <span class="sc">*</span> <span class="fl">2.1</span>, <span class="st">&quot;a  (area left)&quot;</span>, <span class="at">cex =</span> <span class="fl">1.1</span>)</span>
+<span id="cb20-247"><a href="#cb20-247" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>((a <span class="sc">+</span> A1) <span class="sc">/</span> <span class="dv">2</span>, y0 <span class="sc">*</span> <span class="fl">2.1</span>, <span class="st">&quot;A - a  (area lost)&quot;</span>, <span class="at">cex =</span> <span class="fl">1.1</span>)</span>
+<span id="cb20-248"><a href="#cb20-248" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(A1 <span class="sc">*</span> <span class="fl">0.5</span>, <span class="sc">-</span><span class="fl">0.23</span> <span class="sc">*</span> <span class="fu">Sf</span>(A1), <span class="st">&quot;Habitat area&quot;</span>, <span class="at">cex =</span> <span class="fl">1.2</span>)</span>
+<span id="cb20-249"><a href="#cb20-249" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="sc">-</span><span class="fl">0.22</span> <span class="sc">*</span> A1, <span class="fu">Sf</span>(A1) <span class="sc">*</span> <span class="fl">1.2</span>, <span class="st">&quot;Number of species (S)&quot;</span>, <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">cex =</span> <span class="fl">1.1</span>)</span>
+<span id="cb20-250"><a href="#cb20-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-251"><a href="#cb20-251" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(A1 <span class="sc">*</span> <span class="fl">1.3</span>, <span class="fu">Sf</span>(A1) <span class="sc">*</span> <span class="fl">0.75</span>, <span class="fu">expression</span>(<span class="fu">S</span>(A) <span class="sc">==</span> c <span class="sc">*</span> A<span class="sc">^</span>z), <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">cex =</span> <span class="fl">1.4</span>)</span>
+<span id="cb20-252"><a href="#cb20-252" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(A1 <span class="sc">*</span> <span class="fl">1.3</span>, <span class="fu">Sf</span>(A1) <span class="sc">*</span> <span class="fl">0.58</span>, <span class="fu">expression</span>(Delta <span class="sc">*</span> S <span class="sc">==</span> <span class="fu">S</span>(A) <span class="sc">-</span> <span class="fu">S</span>(a)), <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">cex =</span> <span class="fl">1.2</span>)</span>
+<span id="cb20-253"><a href="#cb20-253" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(A1 <span class="sc">*</span> <span class="fl">1.3</span>, <span class="fu">Sf</span>(A1) <span class="sc">*</span> <span class="fl">0.46</span>, <span class="fu">expression</span>(Delta <span class="sc">*</span> S <span class="sc">==</span> c <span class="sc">*</span> (A<span class="sc">^</span>z <span class="sc">-</span> a<span class="sc">^</span>z)), <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">cex =</span> <span class="fl">1.2</span>)</span>
+<span id="cb20-254"><a href="#cb20-254" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-255"><a href="#cb20-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-256"><a href="#cb20-256" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 5. Proportion of surviving species</span></span>
 <span id="cb20-257"><a href="#cb20-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-258"><a href="#cb20-258" aria-hidden="true" tabindex="-1"></a><span class="fu"># Step 5. Proportion of surviving species</span></span>
+<span id="cb20-258"><a href="#cb20-258" aria-hidden="true" tabindex="-1"></a>Because $S_2/S_1 = (1 - L)^{z}$, we can calculate the proportion of species that survive for any percentage of habitat loss, without knowing the original area or richness.</span>
 <span id="cb20-259"><a href="#cb20-259" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-260"><a href="#cb20-260" aria-hidden="true" tabindex="-1"></a>Because $S_2/S_1 = (1 - L)^{z}$, we can calculate the proportion of species that survive for any percentage of habitat loss, without knowing the original area or richness.</span>
-<span id="cb20-261"><a href="#cb20-261" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-264"><a href="#cb20-264" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-265"><a href="#cb20-265" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: prop</span></span>
-<span id="cb20-266"><a href="#cb20-266" aria-hidden="true" tabindex="-1"></a><span class="co"># Proportion of surviving species as a function of the percentage of area lost</span></span>
-<span id="cb20-267"><a href="#cb20-267" aria-hidden="true" tabindex="-1"></a>prop_surviving <span class="ot">&lt;-</span> <span class="cf">function</span>(z, loss_percent) {</span>
-<span id="cb20-268"><a href="#cb20-268" aria-hidden="true" tabindex="-1"></a>  (<span class="dv">1</span> <span class="sc">-</span> loss_percent <span class="sc">/</span> <span class="dv">100</span>)<span class="sc">^</span>z</span>
-<span id="cb20-269"><a href="#cb20-269" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-270"><a href="#cb20-270" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-271"><a href="#cb20-271" aria-hidden="true" tabindex="-1"></a>loss <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">10</span>)                          <span class="co"># percentage of area lost</span></span>
-<span id="cb20-272"><a href="#cb20-272" aria-hidden="true" tabindex="-1"></a>prop <span class="ot">&lt;-</span> <span class="fu">prop_surviving</span>(z_hat, loss) <span class="sc">*</span> <span class="dv">100</span>              <span class="co"># convert to %</span></span>
-<span id="cb20-273"><a href="#cb20-273" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="st">&quot;Area lost (%)&quot;</span> <span class="ot">=</span> loss, <span class="st">&quot;Species surviving (%)&quot;</span> <span class="ot">=</span> <span class="fu">round</span>(prop, <span class="dv">1</span>), <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb20-274"><a href="#cb20-274" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb20-275"><a href="#cb20-275" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-278"><a href="#cb20-278" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-279"><a href="#cb20-279" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-surv</span></span>
-<span id="cb20-280"><a href="#cb20-280" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Percentage of species that survive as a function of the percentage of habitat lost. The red line uses the estimated z; the shaded band is the 95% confidence interval of z; the dotted line is the 1:1 reference (species lost = area lost).&quot;</span></span>
-<span id="cb20-281"><a href="#cb20-281" aria-hidden="true" tabindex="-1"></a>L <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">1</span>)                               <span class="co"># finer sequence for a smooth curve</span></span>
-<span id="cb20-282"><a href="#cb20-282" aria-hidden="true" tabindex="-1"></a>surv <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">prop_surviving</span>(z, L) <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb20-283"><a href="#cb20-283" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-284"><a href="#cb20-284" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">4.5</span>, <span class="fl">4.5</span>, <span class="dv">3</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>, <span class="at">bty =</span> <span class="st">&quot;l&quot;</span>)</span>
-<span id="cb20-285"><a href="#cb20-285" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(L, <span class="fu">surv</span>(z_hat), <span class="at">type =</span> <span class="st">&quot;n&quot;</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>), <span class="at">xlab =</span> <span class="st">&quot;Habitat loss (% of area)&quot;</span>,</span>
-<span id="cb20-286"><a href="#cb20-286" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Surviving species (%)&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Species loss caused by habitat loss&quot;</span>)</span>
-<span id="cb20-287"><a href="#cb20-287" aria-hidden="true" tabindex="-1"></a><span class="fu">polygon</span>(<span class="fu">c</span>(L, <span class="fu">rev</span>(L)), <span class="fu">c</span>(<span class="fu">surv</span>(z_ci[[<span class="dv">1</span>]]), <span class="fu">rev</span>(<span class="fu">surv</span>(z_ci[[<span class="dv">2</span>]]))),</span>
-<span id="cb20-288"><a href="#cb20-288" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">adjustcolor</span>(<span class="st">&quot;red&quot;</span>, <span class="fl">0.2</span>), <span class="at">border =</span> <span class="cn">NA</span>)                             <span class="co"># uncertainty of z</span></span>
-<span id="cb20-289"><a href="#cb20-289" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">a =</span> <span class="dv">100</span>, <span class="at">b =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">lty =</span> <span class="dv">3</span>, <span class="at">col =</span> <span class="st">&quot;grey50&quot;</span>)                                <span class="co"># 1:1 line</span></span>
-<span id="cb20-290"><a href="#cb20-290" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(L, <span class="fu">surv</span>(z_hat), <span class="at">col =</span> <span class="st">&quot;red&quot;</span>, <span class="at">lwd =</span> <span class="dv">3</span>)                                     <span class="co"># estimated z</span></span>
-<span id="cb20-291"><a href="#cb20-291" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(<span class="dv">50</span>, <span class="dv">0</span>, <span class="dv">50</span>, <span class="fu">surv</span>(z_hat)[L <span class="sc">==</span> <span class="dv">50</span>], <span class="at">lty =</span> <span class="dv">2</span>)</span>
-<span id="cb20-292"><a href="#cb20-292" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(<span class="dv">0</span>, <span class="fu">surv</span>(z_hat)[L <span class="sc">==</span> <span class="dv">50</span>], <span class="dv">50</span>, <span class="fu">surv</span>(z_hat)[L <span class="sc">==</span> <span class="dv">50</span>], <span class="at">lty =</span> <span class="dv">2</span>)</span>
-<span id="cb20-293"><a href="#cb20-293" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(<span class="dv">50</span>, <span class="fu">surv</span>(z_hat)[L <span class="sc">==</span> <span class="dv">50</span>], <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">1.3</span>)</span>
-<span id="cb20-294"><a href="#cb20-294" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topright&quot;</span>, <span class="at">bty =</span> <span class="st">&quot;n&quot;</span>, <span class="at">lwd =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>), <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), <span class="at">col =</span> <span class="fu">c</span>(<span class="st">&quot;red&quot;</span>, <span class="st">&quot;grey50&quot;</span>),</span>
-<span id="cb20-295"><a href="#cb20-295" aria-hidden="true" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="fu">sprintf</span>(<span class="st">&quot;z = %.2f (95%% CI %.2f-%.2f)&quot;</span>, z_hat, z_ci[[<span class="dv">1</span>]], z_ci[[<span class="dv">2</span>]]),</span>
-<span id="cb20-296"><a href="#cb20-296" aria-hidden="true" tabindex="-1"></a>                  <span class="st">&quot;1:1 line (species lost = area lost)&quot;</span>))</span>
-<span id="cb20-297"><a href="#cb20-297" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb20-298"><a href="#cb20-298" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-301"><a href="#cb20-301" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-302"><a href="#cb20-302" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: nums</span></span>
-<span id="cb20-303"><a href="#cb20-303" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb20-304"><a href="#cb20-304" aria-hidden="true" tabindex="-1"></a>s50  <span class="ot">&lt;-</span> <span class="fu">prop_surviving</span>(z_hat, <span class="dv">50</span>) <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb20-305"><a href="#cb20-305" aria-hidden="true" tabindex="-1"></a>s90  <span class="ot">&lt;-</span> <span class="fu">prop_surviving</span>(z_hat, <span class="dv">90</span>) <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb20-306"><a href="#cb20-306" aria-hidden="true" tabindex="-1"></a>s50l <span class="ot">&lt;-</span> <span class="fu">prop_surviving</span>(z_ci[[<span class="dv">1</span>]], <span class="dv">50</span>) <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb20-307"><a href="#cb20-307" aria-hidden="true" tabindex="-1"></a>s50h <span class="ot">&lt;-</span> <span class="fu">prop_surviving</span>(z_ci[[<span class="dv">2</span>]], <span class="dv">50</span>) <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb20-308"><a href="#cb20-308" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-262"><a href="#cb20-262" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-263"><a href="#cb20-263" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: prop</span></span>
+<span id="cb20-264"><a href="#cb20-264" aria-hidden="true" tabindex="-1"></a><span class="co"># Proportion of surviving species as a function of the percentage of area lost</span></span>
+<span id="cb20-265"><a href="#cb20-265" aria-hidden="true" tabindex="-1"></a>prop_surviving <span class="ot">&lt;-</span> <span class="cf">function</span>(z, loss_percent) {</span>
+<span id="cb20-266"><a href="#cb20-266" aria-hidden="true" tabindex="-1"></a>  (<span class="dv">1</span> <span class="sc">-</span> loss_percent <span class="sc">/</span> <span class="dv">100</span>)<span class="sc">^</span>z</span>
+<span id="cb20-267"><a href="#cb20-267" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb20-268"><a href="#cb20-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-269"><a href="#cb20-269" aria-hidden="true" tabindex="-1"></a>loss <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">10</span>)                          <span class="co"># percentage of area lost</span></span>
+<span id="cb20-270"><a href="#cb20-270" aria-hidden="true" tabindex="-1"></a>prop <span class="ot">&lt;-</span> <span class="fu">prop_surviving</span>(z_hat, loss) <span class="sc">*</span> <span class="dv">100</span>              <span class="co"># convert to %</span></span>
+<span id="cb20-271"><a href="#cb20-271" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="st">&quot;Area lost (%)&quot;</span> <span class="ot">=</span> loss, <span class="st">&quot;Species surviving (%)&quot;</span> <span class="ot">=</span> <span class="fu">round</span>(prop, <span class="dv">1</span>), <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb20-272"><a href="#cb20-272" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-273"><a href="#cb20-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-276"><a href="#cb20-276" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-277"><a href="#cb20-277" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-surv</span></span>
+<span id="cb20-278"><a href="#cb20-278" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Percentage of species that survive as a function of the percentage of habitat lost. The red line uses the estimated z; the shaded band is the 95% confidence interval of z; the dotted line is the 1:1 reference (species lost = area lost).&quot;</span></span>
+<span id="cb20-279"><a href="#cb20-279" aria-hidden="true" tabindex="-1"></a>L <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">1</span>)                               <span class="co"># finer sequence for a smooth curve</span></span>
+<span id="cb20-280"><a href="#cb20-280" aria-hidden="true" tabindex="-1"></a>surv <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">prop_surviving</span>(z, L) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb20-281"><a href="#cb20-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-282"><a href="#cb20-282" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">4.5</span>, <span class="fl">4.5</span>, <span class="dv">3</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>, <span class="at">bty =</span> <span class="st">&quot;l&quot;</span>)</span>
+<span id="cb20-283"><a href="#cb20-283" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(L, <span class="fu">surv</span>(z_hat), <span class="at">type =</span> <span class="st">&quot;n&quot;</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>), <span class="at">xlab =</span> <span class="st">&quot;Habitat loss (% of area)&quot;</span>,</span>
+<span id="cb20-284"><a href="#cb20-284" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Surviving species (%)&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Species loss caused by habitat loss&quot;</span>)</span>
+<span id="cb20-285"><a href="#cb20-285" aria-hidden="true" tabindex="-1"></a><span class="fu">polygon</span>(<span class="fu">c</span>(L, <span class="fu">rev</span>(L)), <span class="fu">c</span>(<span class="fu">surv</span>(z_ci[[<span class="dv">1</span>]]), <span class="fu">rev</span>(<span class="fu">surv</span>(z_ci[[<span class="dv">2</span>]]))),</span>
+<span id="cb20-286"><a href="#cb20-286" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">adjustcolor</span>(<span class="st">&quot;red&quot;</span>, <span class="fl">0.2</span>), <span class="at">border =</span> <span class="cn">NA</span>)                             <span class="co"># uncertainty of z</span></span>
+<span id="cb20-287"><a href="#cb20-287" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">a =</span> <span class="dv">100</span>, <span class="at">b =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">lty =</span> <span class="dv">3</span>, <span class="at">col =</span> <span class="st">&quot;grey50&quot;</span>)                                <span class="co"># 1:1 line</span></span>
+<span id="cb20-288"><a href="#cb20-288" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(L, <span class="fu">surv</span>(z_hat), <span class="at">col =</span> <span class="st">&quot;red&quot;</span>, <span class="at">lwd =</span> <span class="dv">3</span>)                                     <span class="co"># estimated z</span></span>
+<span id="cb20-289"><a href="#cb20-289" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(<span class="dv">50</span>, <span class="dv">0</span>, <span class="dv">50</span>, <span class="fu">surv</span>(z_hat)[L <span class="sc">==</span> <span class="dv">50</span>], <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb20-290"><a href="#cb20-290" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(<span class="dv">0</span>, <span class="fu">surv</span>(z_hat)[L <span class="sc">==</span> <span class="dv">50</span>], <span class="dv">50</span>, <span class="fu">surv</span>(z_hat)[L <span class="sc">==</span> <span class="dv">50</span>], <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb20-291"><a href="#cb20-291" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(<span class="dv">50</span>, <span class="fu">surv</span>(z_hat)[L <span class="sc">==</span> <span class="dv">50</span>], <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">1.3</span>)</span>
+<span id="cb20-292"><a href="#cb20-292" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topright&quot;</span>, <span class="at">bty =</span> <span class="st">&quot;n&quot;</span>, <span class="at">lwd =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>), <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), <span class="at">col =</span> <span class="fu">c</span>(<span class="st">&quot;red&quot;</span>, <span class="st">&quot;grey50&quot;</span>),</span>
+<span id="cb20-293"><a href="#cb20-293" aria-hidden="true" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="fu">sprintf</span>(<span class="st">&quot;z = %.2f (95%% CI %.2f-%.2f)&quot;</span>, z_hat, z_ci[[<span class="dv">1</span>]], z_ci[[<span class="dv">2</span>]]),</span>
+<span id="cb20-294"><a href="#cb20-294" aria-hidden="true" tabindex="-1"></a>                  <span class="st">&quot;1:1 line (species lost = area lost)&quot;</span>))</span>
+<span id="cb20-295"><a href="#cb20-295" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-296"><a href="#cb20-296" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-299"><a href="#cb20-299" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-300"><a href="#cb20-300" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: nums</span></span>
+<span id="cb20-301"><a href="#cb20-301" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb20-302"><a href="#cb20-302" aria-hidden="true" tabindex="-1"></a>s50  <span class="ot">&lt;-</span> <span class="fu">prop_surviving</span>(z_hat, <span class="dv">50</span>) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb20-303"><a href="#cb20-303" aria-hidden="true" tabindex="-1"></a>s90  <span class="ot">&lt;-</span> <span class="fu">prop_surviving</span>(z_hat, <span class="dv">90</span>) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb20-304"><a href="#cb20-304" aria-hidden="true" tabindex="-1"></a>s50l <span class="ot">&lt;-</span> <span class="fu">prop_surviving</span>(z_ci[[<span class="dv">1</span>]], <span class="dv">50</span>) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb20-305"><a href="#cb20-305" aria-hidden="true" tabindex="-1"></a>s50h <span class="ot">&lt;-</span> <span class="fu">prop_surviving</span>(z_ci[[<span class="dv">2</span>]], <span class="dv">50</span>) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb20-306"><a href="#cb20-306" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-307"><a href="#cb20-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-308"><a href="#cb20-308" aria-hidden="true" tabindex="-1"></a>**Reading the curve.** With *z* = `r round(z_hat, 2)`, losing half of the area is expected to remove about `r round(100 - s50)`% of the species (`r round(s50)`% survive; with the confidence interval of *z*, between `r round(s50h)`% and `r round(s50l)`% survive). Losing 90% of the area would remove about `r round(100 - s90)`% of the species. The curve lies **above** the 1:1 line: because *z* is smaller than 1, we lose proportionally fewer species than area, at least at first. The curve drops fast when the last remnants of habitat are lost.</span>
 <span id="cb20-309"><a href="#cb20-309" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-310"><a href="#cb20-310" aria-hidden="true" tabindex="-1"></a>**Reading the curve.** With *z* = `r round(z_hat, 2)`, losing half of the area is expected to remove about `r round(100 - s50)`% of the species (`r round(s50)`% survive; with the confidence interval of *z*, between `r round(s50h)`% and `r round(s50l)`% survive). Losing 90% of the area would remove about `r round(100 - s90)`% of the species. The curve lies **above** the 1:1 line: because *z* is smaller than 1, we lose proportionally fewer species than area, at least at first. The curve drops fast when the last remnants of habitat are lost.</span>
+<span id="cb20-310"><a href="#cb20-310" aria-hidden="true" tabindex="-1"></a><span class="fu"># Limitations to keep in mind</span></span>
 <span id="cb20-311"><a href="#cb20-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-312"><a href="#cb20-312" aria-hidden="true" tabindex="-1"></a><span class="fu"># Limitations to keep in mind</span></span>
-<span id="cb20-313"><a href="#cb20-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-314"><a href="#cb20-314" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Time lag.** After habitat loss, species do not all disappear at once. The SAR estimate is the richness expected **after** the community reaches a new equilibrium, so part of the loss can be an &quot;extinction debt&quot; that is paid later.</span>
-<span id="cb20-315"><a href="#cb20-315" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Which species are lost.** The method assumes a smooth loss of species with area. In reality, habitat specialists and species with small populations are usually lost first, and the loss depends on **where** the habitat disappears.</span>
-<span id="cb20-316"><a href="#cb20-316" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Which *z*?** The value of *z* depends on the system and on how the SAR was measured. Here *z* comes from comparing different patches, while habitat loss shrinks a single patch. The confidence interval of *z* is an important part of the uncertainty (shaded band in @fig-surv).</span>
-<span id="cb20-317"><a href="#cb20-317" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Extrapolation.** Estimates outside the range of sampled areas (here, about 0.3 to 16 ha) are much less reliable.</span>
-<span id="cb20-318"><a href="#cb20-318" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-319"><a href="#cb20-319" aria-hidden="true" tabindex="-1"></a><span class="fu"># Your turn</span></span>
-<span id="cb20-320"><a href="#cb20-320" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-321"><a href="#cb20-321" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Repeat Step 4 with another patch (for example, the smallest, <span class="in">`which.min(df$area)`</span>). Is the *proportion* of species lost the same for the same percentage of area lost? Why?</span>
-<span id="cb20-322"><a href="#cb20-322" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>How much habitat can be lost before **10%** of the species disappear? (Hint: solve $(1 - L)^{z} = 0.9$ for *L*.)</span>
-<span id="cb20-323"><a href="#cb20-323" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Fit a different SAR model with the <span class="in">`sars`</span> package (for example, <span class="in">`sar_expo()`</span> or <span class="in">`sar_asymp()`</span>) and compare how the estimates of species loss change.</span>
-<span id="cb20-324"><a href="#cb20-324" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Plot the survival curve for several values of *z* (for example, 0.15, 0.25, 0.35 and 0.45) on the same figure. How does the slope of the SAR change the effect of habitat loss?</span>
+<span id="cb20-312"><a href="#cb20-312" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Time lag.** After habitat loss, species do not all disappear at once. The SAR estimate is the richness expected **after** the community reaches a new equilibrium, so part of the loss can be an &quot;extinction debt&quot; that is paid later.</span>
+<span id="cb20-313"><a href="#cb20-313" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Which species are lost.** The method assumes a smooth loss of species with area. In reality, habitat specialists and species with small populations are usually lost first, and the loss depends on **where** the habitat disappears.</span>
+<span id="cb20-314"><a href="#cb20-314" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Which *z*?** The value of *z* depends on the system and on how the SAR was measured. Here *z* comes from comparing different patches, while habitat loss shrinks a single patch. The confidence interval of *z* is an important part of the uncertainty (shaded band in @fig-surv).</span>
+<span id="cb20-315"><a href="#cb20-315" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-316"><a href="#cb20-316" aria-hidden="true" tabindex="-1"></a><span class="fu"># Your turn</span></span>
+<span id="cb20-317"><a href="#cb20-317" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-318"><a href="#cb20-318" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Repeat Step 4 with another patch (for example, the smallest, <span class="in">`which.min(df$area)`</span>). Is the *proportion* of species lost the same for the same percentage of area lost? Why?</span>
+<span id="cb20-319"><a href="#cb20-319" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>How much habitat can be lost before **10%** of the species disappear? (Hint: solve $(1 - L)^{z} = 0.9$ for *L*.)</span>
+<span id="cb20-320"><a href="#cb20-320" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Fit a different SAR model with the <span class="in">`sars`</span> package (for example, <span class="in">`sar_expo()`</span> or <span class="in">`sar_asymp()`</span>) and compare how the estimates of species loss change.</span>
+<span id="cb20-321"><a href="#cb20-321" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Plot the survival curve for several values of *z* (for example, 0.15, 0.25, 0.35 and 0.45) on the same figure. How does the slope of the SAR change the effect of habitat loss?</span>
 </code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
