@@ -32,7 +32,7 @@ options(scipen = 999) # avoid  axis labels with scientific notation
 
 
 ## ---- 1. LOADING DATA -----------------------------------------------------------
-birds <- read.csv("dataset Influence of habitat structure and spatial configuration on bird abundance in wet grassland patches.csv")
+birds <- read.csv("dataset_birds.csv")
 
 birds <- birds[!is.na(birds$Area), ]              # drop the empty last row
 names(birds)                                      # check the column names
@@ -205,6 +205,11 @@ full <- glm(S ~ scale(log10(Area)) + scale(log10(Proximity)) + scale(Shape) + sc
               scale(Natural.forest) + scale(Agriculture) + scale(Silviculture),
             data = birds, family = quasipoisson)
 summary(full)
+
+####Global p-value
+null <- update(full, . ~ 1)
+anova(null, full, test = "F")
+anova(null, full, test = "F")$`Pr(>F)`[2]
 
 est <- coef(full)[-1]; ci <- confint.default(full)[-1, ]
 labs <- c("Area", "Proximity (isolation)", "Shape", "Habitat diversity", "Forest", "Agriculture", "Silviculture")
